@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>测试教案导出</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        h1 { color: #2c3e50; }
+        button { padding: 10px 20px; margin: 10px; font-size: 16px; cursor: pointer; }
+        .btn-word { background: #3498db; color: white; border: none; border-radius: 5px; }
+        .btn-ppt { background: #e74c3c; color: white; border: none; border-radius: 5px; }
+        #result { margin-top: 20px; padding: 10px; background: #ecf0f1; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>测试教案导出功能</h1>
+    
+    <div>
+        <h3>教案数据</h3>
+        <textarea id="lessonPlan" rows="10" cols="80">{
+    "title": "分数的认识与运算",
+    "subject": "math",
+    "gradeLevel": "三年级",
+    "duration": 1,
+    "objectives": ["理解分数的定义", "掌握分数运算"],
+    "contents": [
+        {"title": "导入", "description": "通过实例引入分数的概念"},
+        {"title": "新课", "description": "讲解分数的定义和运算规则"}
+    ],
+    "exercises": ["计算：1/2 + 1/3", "计算：3/4 - 1/2"],
+    "homework": ["完成课后练习", "预习下一课"]
+}</textarea>
+    </div>
+    
+    <div>
+        <button class="btn-word" onclick="exportWord()">导出Word</button>
+        <button class="btn-ppt" onclick="exportPpt()">导出PPT</button>
+    </div>
+    
+    <div id="result"></div>
+    
+    <script>
+        function exportWord() {
+            const lessonPlan = document.getElementById('lessonPlan').value;
+            document.getElementById('result').innerHTML = '正在导出Word文档...';
+            
+            fetch('/api/v1/tutor/lesson-plan/export?format=docx', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'lesson_plan=' + encodeURIComponent(lessonPlan)
+            })
+            .then(response => {
+                // 检查是否是文件下载
+                const contentType = response.headers.get('Content-Type');
+                if (contentType && (contentType.includes('application/ms-word') || contentType.includes('vnd.ms-word'))) {
+                    return response.blob();
+                }
+                // 如果不是文件，尝试解析为JSON错误信息
+                return response.json().then(err => {
+                    throw new Error(err.message || '导出失败');
+                });
+            })
+            .then(blob => {
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = '教案_分数的认识与运算_' + new Date().getTime() + '.doc';
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.getElementById('result').innerHTML = '✅ Word文档导出成功！';
+            })
+            .catch(error => {
+                document.getElementById('result').innerHTML = '❌ 导出失败：' + error.message;
+            });
+        }
+        
+        function exportPpt() {
+            const lessonPlan = document.getElementById('lessonPlan').value;
+            document.getElementById('result').innerHTML = '正在导出PPT文档...';
+            
+            fetch('/api/v1/tutor/lesson-plan/export?format=pptx', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'lesson_plan=' + encodeURIComponent(lessonPlan)
+            })
+            .then(response => {
+                // 检查是否是文件下载
+                const contentType = response.headers.get('Content-Type');
+                if (contentType && contentType.includes('presentationml')) {
+                    return response.blob();
+                }
+                // 如果不是文件，尝试解析为JSON错误信息
+                return response.json().then(err => {
+                    throw new Error(err.message || '导出失败');
+                });
+            })
+            .then(blob => {
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = '教案_分数的认识与运算_' + new Date().getTime() + '.pptx';
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.getElementById('result').innerHTML = '✅ PPT文档导出成功！';
+            })
+            .catch(error => {
+                document.getElementById('result').innerHTML = '❌ 导出失败：' + error.message;
+            });
+        }
+    </script>
+</body>
+</html>

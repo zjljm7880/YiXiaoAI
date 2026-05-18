@@ -1,0 +1,348 @@
+{
+    "error_msg": "",
+    "isAllFinished": true,
+    "stat_result": {
+        "all": 9,
+        "correcting": 0,
+        "corrected": 9
+    },
+    "error_code": 0,
+    "task_id": "2049264099269925831",
+    "imageResults": [
+        {
+            "result": [
+                {
+                    "correctResult": 1,
+                    "questionId": "92606e90d259f863dce9d36d056ae2fb01",
+                    "question": "",
+                    "seqence": 0,
+                    "questionArea": [
+                        {
+                            "right_y": 578,
+                            "left_x": 235,
+                            "right_x": 578,
+                            "left_y": 279
+                        }
+                    ],
+                    "isFinish": true,
+                    "slot": [
+                        {
+                            "correctResult": 1,
+                            "reason": "题目为85×7，正确结果为595，竖式计算过程正确，结果与标准答案一致",
+                            "handwritingArea": {
+                                "right_y": 373,
+                                "left_x": 444,
+                                "right_x": 566,
+                                "left_y": 294
+                            },
+                            "seqence": 1,
+                            "slotId": "92606e90d259f863dce9d36d056ae2fb_0_0"
+                        },
+                        {
+                            "correctResult": 1,
+                            "reason": "题目为85×7，正确结果为595，填写结果与标准答案一致",
+                            "handwritingArea": {
+                                "right_y": 562,
+                                "left_x": 267,
+                                "right_x": 440,
+                                "left_y": 353
+                            },
+                            "seqence": 2,
+                            "slotId": "92606e90d259f863dce9d36d056ae2fb_0_1"
+                        }
+                    ],
+                    "type": 17,
+                    "cropUrl": "http:\/\/tv-mis.bj.bcebos.com\/\/correct_evaluate_data\/92606e90d259f863dce9d36d056ae2fb01\/2049264099269925831\/92606e90d259f863dce9d36d056ae2fb01\/d1e9d7a6-14a1-4ecb-8ebd-ff7b5733f977.png?authorization=bce-auth-v1%2FALTAK5AGAcpDzr9LsTXvf4PbuU%2F2026-04-28T23%3A06%3A53Z%2F86400%2Fhost%2F7f0b91f8e7bf42b7178dd8291695848b8c128a88abb8eb1fa60ca284e2b5c66a"
+                },
+                {
+                    "correctResult": 1,
+                    "questionId": "92606e90d259f863dce9d36d056ae2fb02",
+                    "question": "",
+                    "seqence": 1,
+                    "questionArea": [
+                        {
+                            "right_y": 585,
+                            "left_x": 582,
+                            "right_x": 892,
+                            "left_y": 287
+                        }
+                    ],
+                    "isFinish": true,
+                    "slot": [
+                        {
+                            "correctResult": 1,
+                            "reason": "该槽位是乘法竖式计算过程，计算步骤正确，结果与105×6的正确结果630一致",
+                            "handwritingArea": {
+                                "right_y": 369,
+                                "left_x": 782,
+                                "right_x": 880,
+                                "left_y": 306
+                            },
+                            "seqence": 1,
+                            "slotId": "92606e90d259f863dce9d36d056ae2fb_1_0"
+                        },
+                        {
+                            "correctResult": 1,
+                            "reason": "该槽位填写的结果630与105×6的正确计算结果一致",
+                            "handwritingArea": {
+                                "right_y": 566,
+                                "left_x": 597,
+                                "right_x": 774,
+                                "left_y": 357
+                            },
+                            "seqence": 2,
+                            "slotId": "92606e90d259f863dce9d36d056ae2fb_1_1"
+                        }
+                    ],
+                    "type": 17,
+                    "cropUrl": "http:\/\/tv-mis.bj.bcebos.com\/\/correct_evaluate_data\/92606e90d259f863dce9d36d056ae2fb02\/2049264099269925831\/92606e90d259f863dce9d36d056ae2fb02\/cf791e0e-831f-4645-83a5-2414e8a102d7.png?authorization=bce-auth-v1%2FALTAK5AGAcpDzr9LsTXvf4PbuU%2F2026-04-28T23%3A06%3A53Z%2F86400%2Fhost%2F6c5734bc5c9d0cd05511aeb10b139f5ff84ec0cbc7eec016fca77d4efbd8018a"
+                },
+                {
+                    "correctResult": 2,
+                    "questionId": "92606e90d259f863dce9d36d056ae2fb03",
+                    "question": "",
+                    "seqence": 2,
+                    "questionArea": [
+                        {
+                            "right_y": 605,
+                            "left_x": 900,
+                            "right_x": 1238,
+                            "left_y": 291
+                        }
+                    ],
+                    "isFinish": true,
+                    "slot": [
+                        {
+                            "correctResult": 2,
+                            "reason": "该题为395×2的乘法计算题，竖式计算结果应为790，用户作答的竖式结果为190，计算结果错误",
+                            "handwritingArea": {
+                                "right_y": 381,
+                                "left_x": 1109,
+                                "right_x": 1227,
+                                "left_y": 310
+                            },
+                            "seqence": 1,
+                            "slotId": "92606e90d259f863dce9d36d056ae2fb_2_0"
+                        },
+                        {
+                            "correctResult": 1,
+                            "reason": "该题计算395×2的正确结果为790，用户作答与正确结果一致",
+                            "handwritingArea": {
+                                "right_y": 582,
+                                "left_x": 916,
+                                "right_x": 1093,
+                                "left_y": 369
+                            },
+                            "seqence": 2,
+                            "slotId": "92606e90d259f863dce9d36d056ae2fb_2_1"
+                        }
+                    ],
+                    "type": 17,
+                    "cropUrl": "http:\/\/tv-mis.bj.bcebos.com\/\/correct_evaluate_data\/92606e90d259f863dce9d36d056ae2fb03\/2049264099269925831\/92606e90d259f863dce9d36d056ae2fb03\/ecf506de-7155-47ca-abe8-f97951dffbbe.png?authorization=bce-auth-v1%2FALTAK5AGAcpDzr9LsTXvf4PbuU%2F2026-04-28T23%3A06%3A53Z%2F86400%2Fhost%2Fad2cadc47514849119eadafc8a3fc07adf483d5c255bd9d2dc88111dd6ebce98"
+                },
+                {
+                    "correctResult": 1,
+                    "questionId": "92606e90d259f863dce9d36d056ae2fb04",
+                    "question": "",
+                    "seqence": 3,
+                    "questionArea": [
+                        {
+                            "right_y": 613,
+                            "left_x": 1242,
+                            "right_x": 1624,
+                            "left_y": 298
+                        }
+                    ],
+                    "isFinish": true,
+                    "slot": [
+                        {
+                            "correctResult": 1,
+                            "reason": "识别到作答为260乘3的竖式计算过程，计算结果780，与正确结果一致",
+                            "handwritingArea": {
+                                "right_y": 401,
+                                "left_x": 1466,
+                                "right_x": 1596,
+                                "left_y": 322
+                            },
+                            "seqence": 1,
+                            "slotId": "92606e90d259f863dce9d36d056ae2fb_3_0"
+                        },
+                        {
+                            "correctResult": 1,
+                            "reason": "识别到作答为780，260×3的正确计算结果为780，与作答一致",
+                            "handwritingArea": {
+                                "right_y": 582,
+                                "left_x": 1254,
+                                "right_x": 1459,
+                                "left_y": 377
+                            },
+                            "seqence": 2,
+                            "slotId": "92606e90d259f863dce9d36d056ae2fb_3_1"
+                        }
+                    ],
+                    "type": 17,
+                    "cropUrl": "http:\/\/tv-mis.bj.bcebos.com\/\/correct_evaluate_data\/92606e90d259f863dce9d36d056ae2fb04\/2049264099269925831\/92606e90d259f863dce9d36d056ae2fb04\/6d2bb81f-ce54-4273-9eb6-a4582fb9d2af.png?authorization=bce-auth-v1%2FALTAK5AGAcpDzr9LsTXvf4PbuU%2F2026-04-28T23%3A06%3A53Z%2F86400%2Fhost%2F0d618e7eb5ce408046f15f829260274289df50f5804645934096abb1c063cbaf"
+                },
+                {
+                    "correctResult": 1,
+                    "questionId": "92606e90d259f863dce9d36d056ae2fb05",
+                    "question": "",
+                    "seqence": 4,
+                    "questionArea": [
+                        {
+                            "right_y": 884,
+                            "left_x": 196,
+                            "right_x": 523,
+                            "left_y": 672
+                        }
+                    ],
+                    "isFinish": true,
+                    "slot": [
+                        {
+                            "correctResult": 1,
+                            "reason": "经计算原式66×3=198，200-198=2，作答结果正确，但过程中减号书写稍像加号，不影响结果判定，计算逻辑无误",
+                            "handwritingArea": {
+                                "right_y": 833,
+                                "left_x": 220,
+                                "right_x": 444,
+                                "left_y": 723
+                            },
+                            "seqence": 1,
+                            "slotId": "92606e90d259f863dce9d36d056ae2fb_4_0"
+                        }
+                    ],
+                    "type": 17,
+                    "cropUrl": "http:\/\/tv-mis.bj.bcebos.com\/\/correct_evaluate_data\/92606e90d259f863dce9d36d056ae2fb05\/2049264099269925831\/92606e90d259f863dce9d36d056ae2fb05\/dc268ac6-67ce-4aa1-8ba7-d9590a5b74a9.png?authorization=bce-auth-v1%2FALTAK5AGAcpDzr9LsTXvf4PbuU%2F2026-04-28T23%3A06%3A53Z%2F86400%2Fhost%2F3f02ce4d28aa681df00a86b28ed692e21cc73981e66ecbeba6b1d36048040d1a"
+                },
+                {
+                    "correctResult": 1,
+                    "questionId": "92606e90d259f863dce9d36d056ae2fb06",
+                    "question": "",
+                    "seqence": 5,
+                    "questionArea": [
+                        {
+                            "right_y": 888,
+                            "left_x": 629,
+                            "right_x": 912,
+                            "left_y": 680
+                        }
+                    ],
+                    "isFinish": true,
+                    "slot": [
+                        {
+                            "correctResult": 1,
+                            "reason": "计算22×6×4，先算22×6得132，再算132×4结果为528，用户作答第一步计算22×6结果正确，最终结果填写的数值经识别为528，与正确结果一致",
+                            "handwritingArea": {
+                                "right_y": 857,
+                                "left_x": 648,
+                                "right_x": 841,
+                                "left_y": 735
+                            },
+                            "seqence": 1,
+                            "slotId": "92606e90d259f863dce9d36d056ae2fb_5_0"
+                        }
+                    ],
+                    "type": 17,
+                    "cropUrl": "http:\/\/tv-mis.bj.bcebos.com\/\/correct_evaluate_data\/92606e90d259f863dce9d36d056ae2fb06\/2049264099269925831\/92606e90d259f863dce9d36d056ae2fb06\/a738fd76-fab4-4532-9aa1-d67400627dd8.png?authorization=bce-auth-v1%2FALTAK5AGAcpDzr9LsTXvf4PbuU%2F2026-04-28T23%3A06%3A53Z%2F86400%2Fhost%2Fadb6fdb59ad68186c0803418a3563d8d7a4e55dbd936c9b3d76249dbf638f893"
+                },
+                {
+                    "correctResult": 2,
+                    "questionId": "92606e90d259f863dce9d36d056ae2fb07",
+                    "question": "",
+                    "seqence": 6,
+                    "questionArea": [
+                        {
+                            "right_y": 932,
+                            "left_x": 1034,
+                            "right_x": 1439,
+                            "left_y": 680
+                        }
+                    ],
+                    "isFinish": true,
+                    "slot": [
+                        {
+                            "correctResult": 2,
+                            "reason": "识别作答第一步336+120计算错误，正确和应为456，后续456×2结果912正确，核心计算存在事实错误",
+                            "handwritingArea": {
+                                "right_y": 873,
+                                "left_x": 1061,
+                                "right_x": 1262,
+                                "left_y": 743
+                            },
+                            "seqence": 1,
+                            "slotId": "92606e90d259f863dce9d36d056ae2fb_6_0"
+                        }
+                    ],
+                    "type": 17,
+                    "cropUrl": "http:\/\/tv-mis.bj.bcebos.com\/\/correct_evaluate_data\/92606e90d259f863dce9d36d056ae2fb07\/2049264099269925831\/92606e90d259f863dce9d36d056ae2fb07\/5cb3e555-3e32-4592-afab-2bbc6fc5b95e.png?authorization=bce-auth-v1%2FALTAK5AGAcpDzr9LsTXvf4PbuU%2F2026-04-28T23%3A06%3A53Z%2F86400%2Fhost%2Fe6ce507dadff450c5e8daa04b6ae459109e3f3839941fa5200493c7a8c4a95b8"
+                },
+                {
+                    "correctResult": 1,
+                    "questionId": "92606e90d259f863dce9d36d056ae2fb08",
+                    "question": "",
+                    "seqence": 7,
+                    "questionArea": [
+                        {
+                            "right_y": 1558,
+                            "left_x": 176,
+                            "right_x": 1643,
+                            "left_y": 1073
+                        }
+                    ],
+                    "isFinish": true,
+                    "slot": [
+                        {
+                            "correctResult": 1,
+                            "reason": "作答列出算式2×64×3，计算结果为384千克，答案正确，算式里多写的+属于笔误不影响结果，计算过程和最终结果均符合题意要求",
+                            "handwritingArea": {
+                                "right_y": 1557,
+                                "left_x": 487,
+                                "right_x": 1360,
+                                "left_y": 1242
+                            },
+                            "seqence": 1,
+                            "slotId": "92606e90d259f863dce9d36d056ae2fb_7_0"
+                        }
+                    ],
+                    "type": 5,
+                    "cropUrl": "http:\/\/tv-mis.bj.bcebos.com\/\/correct_evaluate_data\/92606e90d259f863dce9d36d056ae2fb08\/2049264099269925831\/92606e90d259f863dce9d36d056ae2fb08\/0949d556-d026-427e-9fdc-17c81580f5f2.png?authorization=bce-auth-v1%2FALTAK5AGAcpDzr9LsTXvf4PbuU%2F2026-04-28T23%3A06%3A53Z%2F86400%2Fhost%2F16ec2484e20fbb5e86e6dbae4c894d1f47926e0e6e48f74f1d4c225e54ffcb86"
+                },
+                {
+                    "correctResult": 2,
+                    "questionId": "92606e90d259f863dce9d36d056ae2fb09",
+                    "question": "",
+                    "seqence": 8,
+                    "questionArea": [
+                        {
+                            "right_y": 2391,
+                            "left_x": 161,
+                            "right_x": 1651,
+                            "left_y": 1556
+                        }
+                    ],
+                    "isFinish": true,
+                    "slot": [
+                        {
+                            "correctResult": 2,
+                            "reason": "该题要求计算两种付费方式的总花费对比，用户未完整计算两种方式的总费用，仅比较了网络团购单人价与儿童单人价，结论错误，不符合题干核心要求。",
+                            "handwritingArea": {
+                                "right_y": 2340,
+                                "left_x": 538,
+                                "right_x": 1301,
+                                "left_y": 2076
+                            },
+                            "seqence": 1,
+                            "slotId": "92606e90d259f863dce9d36d056ae2fb_8_0"
+                        }
+                    ],
+                    "type": 5,
+                    "cropUrl": "http:\/\/tv-mis.bj.bcebos.com\/\/correct_evaluate_data\/92606e90d259f863dce9d36d056ae2fb09\/2049264099269925831\/92606e90d259f863dce9d36d056ae2fb09\/09a8628a-13ea-4d18-a392-62ff8949d63f.png?authorization=bce-auth-v1%2FALTAK5AGAcpDzr9LsTXvf4PbuU%2F2026-04-28T23%3A06%3A53Z%2F86400%2Fhost%2F334c313eaf4aa674750deac5f93c994cd9dc34bea7879df3cf9e4777fb608bda"
+                }
+            ],
+            "imageId": "92606e90d259f863dce9d36d056ae2fb",
+            "imageUrl": "http:\/\/tv-mis.bj.bcebos.com\/\/correct_evaluate_data\/92606e90d259f863dce9d36d056ae2fb\/2049264099269925831\/92606e90d259f863dce9d36d056ae2fb\/684c0098-d789-4a1b-9d12-b496558ad35a.png?authorization=bce-auth-v1%2FALTAK5AGAcpDzr9LsTXvf4PbuU%2F2026-04-28T23%3A06%3A52Z%2F86400%2Fhost%2F7ce2e211290ef4c1232d1193b14e7a549885d3def459ee9e377e51cc4d62d54f",
+            "paperSubject": "math"
+        }
+    ],
+    "log_id": 2049264194698341125
+}

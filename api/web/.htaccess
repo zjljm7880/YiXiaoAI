@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# 如果请求的不是真实存在的文件或目录
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# 重写到 index.php
+RewriteRule . index.php

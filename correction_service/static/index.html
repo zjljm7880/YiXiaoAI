@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能作业批改服务</title>
+    <style>
+        body { 
+            font-family: 'Microsoft YaHei', Arial, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+        }
+        .card h1 { color: #333; margin-bottom: 10px; }
+        .card p { color: #666; margin-bottom: 30px; }
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 18px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        .status {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+        .status.ok { background: #f6ffed; color: #52c41a; }
+        .status.error { background: #fff2f0; color: #f5222d; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>📚 智能作业批改服务</h1>
+        <p>基于百度 OCR 的作业批改系统<br>独立部署版本 v1.0.0</p>
+        
+        <a href="/dashboard" class="btn">打开管理面板</a>
+        
+        <div class="status" id="status">检测服务状态...</div>
+    </div>
+    
+    <script>
+        fetch('/api/health')
+            .then(r => r.json())
+            .then(data => {
+                const el = document.getElementById('status');
+                if (data.baidu_token === 'valid') {
+                    el.className = 'status ok';
+                    el.textContent = '✅ 服务正常 | 百度 Token 有效';
+                } else {
+                    el.className = 'status error';
+                    el.textContent = '⚠️ 百度 Token 无效，请检查配置';
+                }
+            })
+            .catch(e => {
+                document.getElementById('status').textContent = '❌ 服务连接失败';
+            });
+    </script>
+</body>
+</html>

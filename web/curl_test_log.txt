@@ -1,0 +1,17 @@
+20:46:16 - === 开始测试 correct_edu API ===
+20:46:16 - Step 1: 获取 Access Token...
+20:46:16 - Token: 24.a8eb5ec241793e19e...
+20:46:16 - 图片: 499773 bytes, Base64: 666364 chars
+20:46:16 - 
+Step 2: 测试 API 调用方式
+
+20:46:16 - [Test 1] json格式, 不带 urlencode (当前代码):
+20:46:17 -   SUCCESS: task_id=2048745551339532944
+20:46:17 - 
+[Test 2] json格式, 带 urlencode (文档要求):
+20:46:17 -   FAIL: error_code=216201, msg=image format error
+20:46:17 - 
+[Test 3] form_params 格式:
+20:46:17 -   FAIL: error_code=216100, msg=invalid parameter only_split
+20:46:17 - 
+=== 测试完成 ===

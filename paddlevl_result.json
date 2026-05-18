@@ -1,0 +1,1269 @@
+{
+    "file_name": "correction_task_1777452337_4363_0.jpg",
+    "file_id": "file-ksuXHMgZel9rIcjBQozXxB8Lh7jQxIQJ",
+    "pdf_data": "",
+    "pages": [
+        {
+            "page_id": "3HgCGx-page-0",
+            "page_num": 0,
+            "layouts": [
+                {
+                    "layout_id": "3HgCGx-layout-1",
+                    "text": "数学三年级下册",
+                    "position": [
+                        63,
+                        1810,
+                        57,
+                        385
+                    ],
+                    "polygon": [
+                        [
+                            63,
+                            1810
+                        ],
+                        [
+                            120,
+                            1810
+                        ],
+                        [
+                            120,
+                            2195
+                        ],
+                        [
+                            63,
+                            2195
+                        ]
+                    ],
+                    "type": "aside_text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-2",
+                    "text": "班级",
+                    "position": [
+                        70,
+                        1044,
+                        42,
+                        288
+                    ],
+                    "polygon": [
+                        [
+                            69,
+                            1056
+                        ],
+                        [
+                            110,
+                            1056
+                        ],
+                        [
+                            110,
+                            1330
+                        ],
+                        [
+                            69,
+                            1330
+                        ]
+                    ],
+                    "type": "aside_text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-3",
+                    "text": "学校",
+                    "position": [
+                        71,
+                        1353,
+                        48,
+                        298
+                    ],
+                    "polygon": [
+                        [
+                            71,
+                            1353
+                        ],
+                        [
+                            119,
+                            1353
+                        ],
+                        [
+                            119,
+                            1651
+                        ],
+                        [
+                            71,
+                            1651
+                        ]
+                    ],
+                    "type": "aside_text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-4",
+                    "text": "密封线内不要答题",
+                    "position": [
+                        131,
+                        1071,
+                        48,
+                        310
+                    ],
+                    "polygon": [
+                        [
+                            131,
+                            1071
+                        ],
+                        [
+                            179,
+                            1071
+                        ],
+                        [
+                            179,
+                            1381
+                        ],
+                        [
+                            131,
+                            1381
+                        ]
+                    ],
+                    "type": "aside_text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-5",
+                    "text": "姓名",
+                    "position": [
+                        77,
+                        731,
+                        49,
+                        287
+                    ],
+                    "polygon": [
+                        [
+                            77,
+                            731
+                        ],
+                        [
+                            126,
+                            731
+                        ],
+                        [
+                            126,
+                            1018
+                        ],
+                        [
+                            77,
+                            1018
+                        ]
+                    ],
+                    "type": "aside_text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-6",
+                    "text": "",
+                    "position": [
+                        308,
+                        56,
+                        189,
+                        221
+                    ],
+                    "polygon": [
+                        [
+                            308,
+                            56
+                        ],
+                        [
+                            497,
+                            56
+                        ],
+                        [
+                            497,
+                            277
+                        ],
+                        [
+                            308,
+                            277
+                        ]
+                    ],
+                    "type": "header_image",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-7",
+                    "text": "学号",
+                    "position": [
+                        79,
+                        449,
+                        50,
+                        253
+                    ],
+                    "polygon": [
+                        [
+                            79,
+                            449
+                        ],
+                        [
+                            129,
+                            449
+                        ],
+                        [
+                            129,
+                            702
+                        ],
+                        [
+                            79,
+                            702
+                        ]
+                    ],
+                    "type": "aside_text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-8",
+                    "text": "",
+                    "position": [
+                        593,
+                        202,
+                        107,
+                        87
+                    ],
+                    "polygon": [
+                        [
+                            593,
+                            202
+                        ],
+                        [
+                            700,
+                            202
+                        ],
+                        [
+                            700,
+                            289
+                        ],
+                        [
+                            593,
+                            289
+                        ]
+                    ],
+                    "type": "header_image",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-9",
+                    "text": "期末学业质量评价(一)",
+                    "position": [
+                        711,
+                        216,
+                        584,
+                        76
+                    ],
+                    "polygon": [
+                        [
+                            711,
+                            216
+                        ],
+                        [
+                            1295,
+                            216
+                        ],
+                        [
+                            1295,
+                            292
+                        ],
+                        [
+                            711,
+                            292
+                        ]
+                    ],
+                    "type": "doc_title",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-10",
+                    "text": "(时间：90 分钟 总分：100 分)",
+                    "position": [
+                        629,
+                        346,
+                        633,
+                        65
+                    ],
+                    "polygon": [
+                        [
+                            629,
+                            346
+                        ],
+                        [
+                            1262,
+                            346
+                        ],
+                        [
+                            1262,
+                            411
+                        ],
+                        [
+                            629,
+                            411
+                        ]
+                    ],
+                    "type": "text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-11",
+                    "text": "石凯文",
+                    "position": [
+                        361,
+                        375,
+                        217,
+                        92
+                    ],
+                    "polygon": [
+                        [
+                            361,
+                            375
+                        ],
+                        [
+                            578,
+                            375
+                        ],
+                        [
+                            578,
+                            467
+                        ],
+                        [
+                            361,
+                            467
+                        ]
+                    ],
+                    "type": "text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-12",
+                    "text": "<table><tr><td>题号<\/td><td>一<\/td><td>二<\/td><td>三<\/td><td>四<\/td><td>总分<\/td><\/tr><tr><td>得分<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><\/table>",
+                    "position": [
+                        373,
+                        464,
+                        1157,
+                        167
+                    ],
+                    "polygon": [
+                        [
+                            1529,
+                            464
+                        ],
+                        [
+                            571,
+                            477
+                        ],
+                        [
+                            561,
+                            477
+                        ],
+                        [
+                            442,
+                            477
+                        ],
+                        [
+                            382,
+                            490
+                        ],
+                        [
+                            382,
+                            630
+                        ],
+                        [
+                            1529,
+                            630
+                        ]
+                    ],
+                    "type": "table",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-13",
+                    "text": "一、填一填。(每空2分，共30分)",
+                    "position": [
+                        212,
+                        659,
+                        684,
+                        55
+                    ],
+                    "polygon": [
+                        [
+                            212,
+                            659
+                        ],
+                        [
+                            896,
+                            659
+                        ],
+                        [
+                            896,
+                            714
+                        ],
+                        [
+                            212,
+                            714
+                        ]
+                    ],
+                    "type": "paragraph_title",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-14",
+                    "text": "1. 填上合适的单位。",
+                    "position": [
+                        294,
+                        738,
+                        395,
+                        53
+                    ],
+                    "polygon": [
+                        [
+                            294,
+                            738
+                        ],
+                        [
+                            689,
+                            738
+                        ],
+                        [
+                            689,
+                            791
+                        ],
+                        [
+                            294,
+                            791
+                        ]
+                    ],
+                    "type": "text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-15",
+                    "text": "(1)两个鸡蛋重约100(克)。",
+                    "position": [
+                        352,
+                        796,
+                        672,
+                        82
+                    ],
+                    "polygon": [
+                        [
+                            1023,
+                            796
+                        ],
+                        [
+                            792,
+                            796
+                        ],
+                        [
+                            791,
+                            808
+                        ],
+                        [
+                            352,
+                            808
+                        ],
+                        [
+                            352,
+                            866
+                        ],
+                        [
+                            868,
+                            866
+                        ],
+                        [
+                            869,
+                            877
+                        ],
+                        [
+                            980,
+                            877
+                        ],
+                        [
+                            1023,
+                            866
+                        ]
+                    ],
+                    "type": "text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-16",
+                    "text": "(2) 杭州到北京的路程大约是 1252(千米)。",
+                    "position": [
+                        350,
+                        878,
+                        876,
+                        79
+                    ],
+                    "polygon": [
+                        [
+                            350,
+                            878
+                        ],
+                        [
+                            350,
+                            956
+                        ],
+                        [
+                            359,
+                            943
+                        ],
+                        [
+                            933,
+                            943
+                        ],
+                        [
+                            934,
+                            956
+                        ],
+                        [
+                            1217,
+                            956
+                        ],
+                        [
+                            1225,
+                            943
+                        ],
+                        [
+                            1225,
+                            878
+                        ],
+                        [
+                            883,
+                            878
+                        ],
+                        [
+                            882,
+                            892
+                        ],
+                        [
+                            359,
+                            892
+                        ]
+                    ],
+                    "type": "text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-17",
+                    "text": "(3)一架飞机约重15(吨)。",
+                    "position": [
+                        350,
+                        968,
+                        602,
+                        69
+                    ],
+                    "polygon": [
+                        [
+                            350,
+                            968
+                        ],
+                        [
+                            952,
+                            968
+                        ],
+                        [
+                            952,
+                            1037
+                        ],
+                        [
+                            350,
+                            1037
+                        ]
+                    ],
+                    "type": "text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-18",
+                    "text": "(4) 数学作业本封面的面积约是 300(平方米)。",
+                    "position": [
+                        349,
+                        1049,
+                        902,
+                        69
+                    ],
+                    "polygon": [
+                        [
+                            349,
+                            1049
+                        ],
+                        [
+                            1251,
+                            1049
+                        ],
+                        [
+                            1251,
+                            1118
+                        ],
+                        [
+                            349,
+                            1118
+                        ]
+                    ],
+                    "type": "text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-19",
+                    "text": "2. 下图中涂色部分的面积是(10)平方厘米。",
+                    "position": [
+                        286,
+                        1129,
+                        949,
+                        59
+                    ],
+                    "polygon": [
+                        [
+                            286,
+                            1129
+                        ],
+                        [
+                            1235,
+                            1129
+                        ],
+                        [
+                            1235,
+                            1188
+                        ],
+                        [
+                            286,
+                            1188
+                        ]
+                    ],
+                    "type": "text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-20",
+                    "text": "",
+                    "position": [
+                        291,
+                        1346,
+                        164,
+                        165
+                    ],
+                    "polygon": [
+                        [
+                            291,
+                            1346
+                        ],
+                        [
+                            455,
+                            1346
+                        ],
+                        [
+                            455,
+                            1511
+                        ],
+                        [
+                            291,
+                            1511
+                        ]
+                    ],
+                    "type": "image",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-21",
+                    "text": "",
+                    "position": [
+                        661,
+                        1238,
+                        573,
+                        262
+                    ],
+                    "polygon": [
+                        [
+                            661,
+                            1238
+                        ],
+                        [
+                            1234,
+                            1238
+                        ],
+                        [
+                            1234,
+                            1500
+                        ],
+                        [
+                            661,
+                            1500
+                        ]
+                    ],
+                    "type": "image",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-22",
+                    "text": "3. 想一想，填一填。",
+                    "position": [
+                        286,
+                        1558,
+                        404,
+                        58
+                    ],
+                    "polygon": [
+                        [
+                            286,
+                            1558
+                        ],
+                        [
+                            690,
+                            1558
+                        ],
+                        [
+                            690,
+                            1616
+                        ],
+                        [
+                            286,
+                            1616
+                        ]
+                    ],
+                    "type": "text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-23",
+                    "text": "4吨=(4000)千克 (600)克=6千克\n30000千克=(30)吨 2年=(24)个月",
+                    "position": [
+                        338,
+                        1619,
+                        1288,
+                        168
+                    ],
+                    "polygon": [
+                        [
+                            337,
+                            1622
+                        ],
+                        [
+                            1624,
+                            1610
+                        ],
+                        [
+                            1626,
+                            1773
+                        ],
+                        [
+                            338,
+                            1786
+                        ]
+                    ],
+                    "type": "text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-24",
+                    "text": "4. 194 是 2 的 ( ) 倍，25 的 16 倍是 ( )。",
+                    "position": [
+                        285,
+                        1793,
+                        1104,
+                        80
+                    ],
+                    "polygon": [
+                        [
+                            285,
+                            1793
+                        ],
+                        [
+                            1389,
+                            1793
+                        ],
+                        [
+                            1389,
+                            1873
+                        ],
+                        [
+                            285,
+                            1873
+                        ]
+                    ],
+                    "type": "text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-25",
+                    "text": "5. 黄老师家客厅铺的是边长为80厘米的方砖，厨房铺的是边长为60厘米的方砖，一块客厅方砖的面积是(6400)平方厘米，一块厨房方砖的面积是(3600)平方厘米。",
+                    "position": [
+                        284,
+                        1885,
+                        1406,
+                        234
+                    ],
+                    "polygon": [
+                        [
+                            281,
+                            1898
+                        ],
+                        [
+                            1689,
+                            1885
+                        ],
+                        [
+                            1691,
+                            2104
+                        ],
+                        [
+                            283,
+                            2118
+                        ]
+                    ],
+                    "type": "text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-26",
+                    "text": "6. 跳跳在做一道乘法题时，误将一个乘数 36 看成了 30，得到的结果是 480，正确的结果应是(576)。",
+                    "position": [
+                        286,
+                        2131,
+                        1399,
+                        149
+                    ],
+                    "polygon": [
+                        [
+                            286,
+                            2131
+                        ],
+                        [
+                            1685,
+                            2131
+                        ],
+                        [
+                            1685,
+                            2280
+                        ],
+                        [
+                            286,
+                            2280
+                        ]
+                    ],
+                    "type": "text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-27",
+                    "text": "7. 一辆汽车从甲地开往乙地，前3小时行驶了270千米，照这样的速度，再行驶5小时可以到达，甲、乙两地相距(720千米。",
+                    "position": [
+                        291,
+                        2295,
+                        1400,
+                        146
+                    ],
+                    "polygon": [
+                        [
+                            291,
+                            2295
+                        ],
+                        [
+                            1691,
+                            2295
+                        ],
+                        [
+                            1691,
+                            2441
+                        ],
+                        [
+                            291,
+                            2441
+                        ]
+                    ],
+                    "type": "text",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-28",
+                    "text": "33",
+                    "position": [
+                        924,
+                        2469,
+                        45,
+                        34
+                    ],
+                    "polygon": [
+                        [
+                            924,
+                            2469
+                        ],
+                        [
+                            968,
+                            2469
+                        ],
+                        [
+                            968,
+                            2502
+                        ],
+                        [
+                            924,
+                            2502
+                        ]
+                    ],
+                    "type": "number",
+                    "sub_type": "",
+                    "parent": "",
+                    "children": [],
+                    "span_boxes": null,
+                    "table_html": ""
+                }
+            ],
+            "images": [
+                {
+                    "layout_id": "3HgCGx-layout-6",
+                    "image_title_id": null,
+                    "position": [
+                        308,
+                        56,
+                        189,
+                        221
+                    ],
+                    "content_layouts": [],
+                    "data": "",
+                    "data_url": "https:\/\/xmind-parser.bj.bcebos.com\/vlm_cloud\/parseResult\/task-o6vHxNele74KzRzqGosj33hRgCKonfh0\/0-6.jpg?authorization=bce-auth-v1%2FALTAK7IDj758EUbA1igu04rHAh%2F2026-04-29T09%3A01%3A01Z%2F2592000%2F%2F8006201a5742ad1f293cfd0481a99da8fea431ecdc70999ef127f639fd5ef765",
+                    "image_description": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-8",
+                    "image_title_id": null,
+                    "position": [
+                        593,
+                        202,
+                        107,
+                        87
+                    ],
+                    "content_layouts": [],
+                    "data": "",
+                    "data_url": "https:\/\/xmind-parser.bj.bcebos.com\/vlm_cloud\/parseResult\/task-o6vHxNele74KzRzqGosj33hRgCKonfh0\/0-8.jpg?authorization=bce-auth-v1%2FALTAK7IDj758EUbA1igu04rHAh%2F2026-04-29T09%3A01%3A01Z%2F2592000%2F%2F97584f84fbc5012fd59820571b2cddce94f7e314068afa4c812f68924dce01e4",
+                    "image_description": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-20",
+                    "image_title_id": null,
+                    "position": [
+                        291,
+                        1346,
+                        164,
+                        165
+                    ],
+                    "content_layouts": [],
+                    "data": "",
+                    "data_url": "https:\/\/xmind-parser.bj.bcebos.com\/vlm_cloud\/parseResult\/task-o6vHxNele74KzRzqGosj33hRgCKonfh0\/0-20.jpg?authorization=bce-auth-v1%2FALTAK7IDj758EUbA1igu04rHAh%2F2026-04-29T09%3A01%3A01Z%2F2592000%2F%2F2eaca0bcee70e9b520883914d1694df0f047f3216587b9babe641a1d5c254e74",
+                    "image_description": ""
+                },
+                {
+                    "layout_id": "3HgCGx-layout-21",
+                    "image_title_id": null,
+                    "position": [
+                        661,
+                        1238,
+                        573,
+                        262
+                    ],
+                    "content_layouts": [],
+                    "data": "",
+                    "data_url": "https:\/\/xmind-parser.bj.bcebos.com\/vlm_cloud\/parseResult\/task-o6vHxNele74KzRzqGosj33hRgCKonfh0\/0-21.jpg?authorization=bce-auth-v1%2FALTAK7IDj758EUbA1igu04rHAh%2F2026-04-29T09%3A01%3A01Z%2F2592000%2F%2F710d99d6ed653a64de9ab89a362f098b63c42ed9608fbea225d792bfe97036ec",
+                    "image_description": ""
+                }
+            ],
+            "inner_images": [],
+            "tables": [
+                {
+                    "layout_id": "3HgCGx-layout-12",
+                    "markdown": "| 题号 | 一 | 二 | 三 | 四 | 总分 |\n| --- | --- | --- | --- | --- | --- |\n| 得分 |  |  |  |  |  |\n",
+                    "table_html": "<table><tr><td>题号<\/td><td>一<\/td><td>二<\/td><td>三<\/td><td>四<\/td><td>总分<\/td><\/tr><tr><td>得分<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><\/table>",
+                    "table_title_id": null,
+                    "position": null,
+                    "cells": [
+                        {
+                            "layout_id": "3HgCGx-layout-12-0",
+                            "text": "题号",
+                            "position": null,
+                            "polygon": null,
+                            "type": "text",
+                            "sub_type": "",
+                            "parent": "",
+                            "children": [],
+                            "span_boxes": null,
+                            "table_html": ""
+                        },
+                        {
+                            "layout_id": "3HgCGx-layout-12-1",
+                            "text": "一",
+                            "position": null,
+                            "polygon": null,
+                            "type": "text",
+                            "sub_type": "",
+                            "parent": "",
+                            "children": [],
+                            "span_boxes": null,
+                            "table_html": ""
+                        },
+                        {
+                            "layout_id": "3HgCGx-layout-12-2",
+                            "text": "二",
+                            "position": null,
+                            "polygon": null,
+                            "type": "text",
+                            "sub_type": "",
+                            "parent": "",
+                            "children": [],
+                            "span_boxes": null,
+                            "table_html": ""
+                        },
+                        {
+                            "layout_id": "3HgCGx-layout-12-3",
+                            "text": "三",
+                            "position": null,
+                            "polygon": null,
+                            "type": "text",
+                            "sub_type": "",
+                            "parent": "",
+                            "children": [],
+                            "span_boxes": null,
+                            "table_html": ""
+                        },
+                        {
+                            "layout_id": "3HgCGx-layout-12-4",
+                            "text": "四",
+                            "position": null,
+                            "polygon": null,
+                            "type": "text",
+                            "sub_type": "",
+                            "parent": "",
+                            "children": [],
+                            "span_boxes": null,
+                            "table_html": ""
+                        },
+                        {
+                            "layout_id": "3HgCGx-layout-12-5",
+                            "text": "总分",
+                            "position": null,
+                            "polygon": null,
+                            "type": "text",
+                            "sub_type": "",
+                            "parent": "",
+                            "children": [],
+                            "span_boxes": null,
+                            "table_html": ""
+                        },
+                        {
+                            "layout_id": "3HgCGx-layout-12-6",
+                            "text": "得分",
+                            "position": null,
+                            "polygon": null,
+                            "type": "text",
+                            "sub_type": "",
+                            "parent": "",
+                            "children": [],
+                            "span_boxes": null,
+                            "table_html": ""
+                        },
+                        {
+                            "layout_id": "3HgCGx-layout-12-7",
+                            "text": "",
+                            "position": null,
+                            "polygon": null,
+                            "type": "text",
+                            "sub_type": "",
+                            "parent": "",
+                            "children": [],
+                            "span_boxes": null,
+                            "table_html": ""
+                        },
+                        {
+                            "layout_id": "3HgCGx-layout-12-8",
+                            "text": "",
+                            "position": null,
+                            "polygon": null,
+                            "type": "text",
+                            "sub_type": "",
+                            "parent": "",
+                            "children": [],
+                            "span_boxes": null,
+                            "table_html": ""
+                        },
+                        {
+                            "layout_id": "3HgCGx-layout-12-9",
+                            "text": "",
+                            "position": null,
+                            "polygon": null,
+                            "type": "text",
+                            "sub_type": "",
+                            "parent": "",
+                            "children": [],
+                            "span_boxes": null,
+                            "table_html": ""
+                        },
+                        {
+                            "layout_id": "3HgCGx-layout-12-10",
+                            "text": "",
+                            "position": null,
+                            "polygon": null,
+                            "type": "text",
+                            "sub_type": "",
+                            "parent": "",
+                            "children": [],
+                            "span_boxes": null,
+                            "table_html": ""
+                        },
+                        {
+                            "layout_id": "3HgCGx-layout-12-11",
+                            "text": "",
+                            "position": null,
+                            "polygon": null,
+                            "type": "text",
+                            "sub_type": "",
+                            "parent": "",
+                            "children": [],
+                            "span_boxes": null,
+                            "table_html": ""
+                        }
+                    ],
+                    "matrix": [
+                        [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        [
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11
+                        ]
+                    ],
+                    "merge_table": null
+                }
+            ],
+            "text": "数学三年级下册班级学校密封线内不要答题姓名学号期末学业质量评价(一)(时间：90 分钟 总分：100 分)石凯文<table><tr><td>题号<\/td><td>一<\/td><td>二<\/td><td>三<\/td><td>四<\/td><td>总分<\/td><\/tr><tr><td>得分<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><\/table>一、填一填。(每空2分，共30分)1. 填上合适的单位。(1)两个鸡蛋重约100(克)。(2) 杭州到北京的路程大约是 1252(千米)。(3)一架飞机约重15(吨)。(4) 数学作业本封面的面积约是 300(平方米)。2. 下图中涂色部分的面积是(10)平方厘米。3. 想一想，填一填。4吨=(4000)千克 (600)克=6千克\n30000千克=(30)吨 2年=(24)个月4. 194 是 2 的 ( ) 倍，25 的 16 倍是 ( )。5. 黄老师家客厅铺的是边长为80厘米的方砖，厨房铺的是边长为60厘米的方砖，一块客厅方砖的面积是(6400)平方厘米，一块厨房方砖的面积是(3600)平方厘米。6. 跳跳在做一道乘法题时，误将一个乘数 36 看成了 30，得到的结果是 480，正确的结果应是(576)。7. 一辆汽车从甲地开往乙地，前3小时行驶了270千米，照这样的速度，再行驶5小时可以到达，甲、乙两地相距(720千米。33",
+            "markdown": "# 期末学业质量评价(一)\n\n(时间：90 分钟 总分：100 分)\n\n石凯文\n\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>题号<\/td><td style='text-align: center; word-wrap: break-word;'>一<\/td><td style='text-align: center; word-wrap: break-word;'>二<\/td><td style='text-align: center; word-wrap: break-word;'>三<\/td><td style='text-align: center; word-wrap: break-word;'>四<\/td><td style='text-align: center; word-wrap: break-word;'>总分<\/td><\/tr><tr><td style='text-align: center; word-wrap: break-word;'>得分<\/td><td style='text-align: center; word-wrap: break-word;'><\/td><td style='text-align: center; word-wrap: break-word;'><\/td><td style='text-align: center; word-wrap: break-word;'><\/td><td style='text-align: center; word-wrap: break-word;'><\/td><td style='text-align: center; word-wrap: break-word;'><\/td><\/tr><\/table>\n\n## 一、 填一填。(每空2分，共30分)\n\n1. 填上合适的单位。\n\n(1)两个鸡蛋重约100(克)。\n\n(2) 杭州到北京的路程大约是 1252(千米)。\n\n(3)一架飞机约重15(吨)。\n\n(4) 数学作业本封面的面积约是 300(平方米)。\n\n2. 下图中涂色部分的面积是(10)平方厘米。\n\n<div style=\"text-align: center;\"><img src=\"https:\/\/xmind-parser.bj.bcebos.com\/vlm_cloud\/parseResult\/task-o6vHxNele74KzRzqGosj33hRgCKonfh0\/0-20.jpg?authorization=bce-auth-v1%2FALTAK7IDj758EUbA1igu04rHAh%2F2026-04-29T09%3A01%3A01Z%2F2592000%2F%2F2eaca0bcee70e9b520883914d1694df0f047f3216587b9babe641a1d5c254e74\" alt=\"Image\" width=\"9%\" \/><\/div>\n\n\n<div style=\"text-align: center;\"><img src=\"https:\/\/xmind-parser.bj.bcebos.com\/vlm_cloud\/parseResult\/task-o6vHxNele74KzRzqGosj33hRgCKonfh0\/0-21.jpg?authorization=bce-auth-v1%2FALTAK7IDj758EUbA1igu04rHAh%2F2026-04-29T09%3A01%3A01Z%2F2592000%2F%2F710d99d6ed653a64de9ab89a362f098b63c42ed9608fbea225d792bfe97036ec\" alt=\"Image\" width=\"33%\" \/><\/div>\n\n\n3. 想一想，填一填。\n\n4吨=(4000)千克 (600)克=6千克\n\n30000千克=(30)吨 2年=(24)个月\n\n4. 194 是 2 的 ( ) 倍，25 的 16 倍是 ( )。\n\n5. 黄老师家客厅铺的是边长为80厘米的方砖，厨房铺的是边长为60厘米的方砖，一块客厅方砖的面积是(6400)平方厘米，一块厨房方砖的面积是(3600)平方厘米。\n\n6. 跳跳在做一道乘法题时，误将一个乘数 36 看成了 30，得到的结果是 480，正确的结果应是(576)。\n\n7. 一辆汽车从甲地开往乙地，前3小时行驶了270千米，照这样的速度，再行驶5小时可以到达，甲、乙两地相距(720千米。",
+            "meta": {
+                "page_width": 1719,
+                "page_height": 2563
+            },
+            "display_size_ratio": 1,
+            "snapshot": "",
+            "display_data": "",
+            "pdf_data": ""
+        }
+    ],
+    "chunks": []
+}

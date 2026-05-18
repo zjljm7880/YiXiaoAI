@@ -1,0 +1,872 @@
+/**
+ * TutorPro 现代化样式
+ * 基于 Bootstrap 4 + AdminLTE 进行美化
+ */
+
+/* ================================================
+   1. 统计卡片美化
+   ================================================ */
+
+.small-box {
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    border: none;
+}
+
+.small-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.small-box .inner {
+    padding: 25px 20px;
+}
+
+.small-box h3 {
+    font-size: 42px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+}
+
+.small-box p {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+}
+
+.small-box .icon {
+    font-size: 70px;
+    opacity: 0.3;
+    right: 15px;
+    top: 10px;
+    transition: all 0.3s ease;
+}
+
+.small-box:hover .icon {
+    opacity: 0.5;
+    transform: scale(1.1);
+}
+
+/* 渐变色背景 */
+.small-box.bg-aqua {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.small-box.bg-green {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.small-box.bg-yellow {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.small-box.bg-red {
+    background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+}
+
+.small-box.bg-blue {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.small-box.bg-purple {
+    background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+}
+
+.small-box-footer {
+    background: rgba(0, 0, 0, 0.15);
+    color: #fff;
+    display: block;
+    padding: 12px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.small-box-footer:hover {
+    background: rgba(0, 0, 0, 0.25);
+    color: #fff;
+}
+
+/* ================================================
+   2. Box 卡片美化
+   ================================================ */
+
+.box {
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border-top: none;
+    background: #fff;
+}
+
+.box-header {
+    padding: 20px 25px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.box-header .box-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.box-header.with-border {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.box-body {
+    padding: 25px;
+}
+
+.box-footer {
+    padding: 15px 25px;
+    border-top: 1px solid #f0f0f0;
+    background: #fafafa;
+}
+
+/* 彩色边框 Box */
+.box.box-primary {
+    border-top: 3px solid #667eea;
+}
+
+.box.box-success {
+    border-top: 3px solid #38ef7d;
+}
+
+.box.box-info {
+    border-top: 3px solid #4facfe;
+}
+
+.box.box-warning {
+    border-top: 3px solid #f5576c;
+}
+
+.box.box-danger {
+    border-top: 3px solid #ff4b2b;
+}
+
+/* ================================================
+   3. 快捷入口按钮美化
+   ================================================ */
+
+.btn-app {
+    border-radius: 12px;
+    font-size: 14px;
+    padding: 20px 15px;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: 2px solid #e8e8e8;
+    background: #fafbfc;
+    position: relative;
+}
+
+.btn-app:hover {
+    border-color: #667eea;
+    background: linear-gradient(135deg, #f5f7ff 0%, #f0f5ff 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+}
+
+.btn-app i {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #667eea;
+}
+
+.btn-app .badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+/* ================================================
+   4. 列表组美化
+   ================================================ */
+
+.list-group-item {
+    border: none;
+    border-left: 4px solid transparent;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    padding: 15px 20px;
+    transition: all 0.2s;
+    background: #fafafa;
+}
+
+.list-group-item:hover {
+    background: #f0f5ff;
+    border-left-color: #667eea;
+}
+
+.list-group-item i {
+    margin-right: 10px;
+}
+
+/* ================================================
+   5. 待办事项美化
+   ================================================ */
+
+.todo-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.todo-list li {
+    background: #fafafa;
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.todo-list li:hover {
+    background: #f0f5ff;
+}
+
+.todo-list li input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 15px;
+    cursor: pointer;
+    accent-color: #667eea;
+}
+
+.todo-list li label {
+    flex: 1;
+    margin: 0;
+    cursor: pointer;
+    font-size: 14px;
+    color: #555;
+}
+
+.todo-list li.done label {
+    text-decoration: line-through;
+    color: #999;
+}
+
+/* ================================================
+   6. 表格美化
+   ================================================ */
+
+.table {
+    border-collapse: separate !important;
+    border-spacing: 0;
+}
+
+/* GridView 表格表头 - 紫色背景白字（最强优先级） */
+.table thead th,
+.table > thead > tr > th,
+.grid-view .table thead th,
+.grid-view table thead th,
+.box .table thead th,
+.box-body .table thead th,
+.content .table thead th,
+#w0 thead th,
+.grid-view table thead th,
+table.table thead th,
+.table-hover thead th,
+.table-striped thead th,
+.yiiGridView .table thead th,
+.tutor-grid-table thead th,
+.tutor-grid .table thead th,
+tr[style*="background"] th,
+thead tr th,
+.table th,
+thead th,
+.grid-view th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border: none !important;
+    padding: 15px 12px !important;
+    font-size: 14px !important;
+    white-space: nowrap !important;
+}
+
+/* AdminLTE 默认样式覆盖 */
+.table > thead > tr > th,
+.table th,
+.content-wrapper .table th,
+.content-header ~ .content .table th {
+    color: #ffffff !important;
+}
+
+/* 强制文字颜色 - 最强优先级 */
+th,
+.table th,
+thead th,
+.grid-view th,
+.sort-link {
+    color: #ffffff !important;
+}
+
+th a,
+.table th a,
+thead th a,
+.sort-link {
+    color: #ffffff !important;
+}
+
+.table thead th:first-child {
+    border-radius: 12px 0 0 12px !important;
+}
+
+.table thead th:last-child {
+    border-radius: 0 12px 12px 0 !important;
+}
+
+/* 单独处理checkbox列 */
+.table thead th:first-child {
+    border-radius: 12px 0 0 12px !important;
+}
+
+.table tbody tr {
+    transition: all 0.2s;
+}
+
+.table tbody tr:hover {
+    background: #f8f9ff !important;
+}
+
+.table tbody td {
+    padding: 14px 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* ================================================
+   7. 表单美化
+   ================================================ */
+
+.form-control {
+    border-radius: 10px;
+    border: 2px solid #e8e8e8;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #5a6fd6 0%, #6a4190 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    border: none;
+    border-radius: 10px;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #0f877d 0%, #2fd66b 100%);
+    transform: translateY(-2px);
+}
+
+.btn {
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* ================================================
+   8. 标签美化
+   ================================================ */
+
+.badge {
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-weight: 500;
+}
+
+.badge.bg-green {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.badge.bg-red {
+    background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+}
+
+.badge.bg-yellow {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.badge.bg-aqua {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+/* ================================================
+   9. 卡片面板美化
+   ================================================ */
+
+.card {
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: none;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+    border-bottom: 1px solid #f0f0f0;
+    padding: 18px 25px;
+    border-radius: 16px 16px 0 0 !important;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.card-footer {
+    background: #fafafa;
+    border-top: 1px solid #f0f0f0;
+    padding: 15px 25px;
+    border-radius: 0 0 16px 16px !important;
+}
+
+/* ================================================
+   10. 面包屑导航美化
+   ================================================ */
+
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+.breadcrumb-item a {
+    color: #667eea;
+    text-decoration: none;
+}
+
+.breadcrumb-item.active {
+    color: #999;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    content: ">";
+    color: #ccc;
+}
+
+/* ================================================
+   11. 分页美化
+   ================================================ */
+
+.pagination {
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.pagination .page-link {
+    border-radius: 50%;
+    margin: 0 3px;
+    border: none;
+    color: #667eea;
+}
+
+.pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+}
+
+.pagination .page-link:hover {
+    background: #f0f5ff;
+}
+
+/* ================================================
+   12. 警告提示美化
+   ================================================ */
+
+.alert {
+    border-radius: 12px;
+    border: none;
+    padding: 15px 20px;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    color: #155724;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+    color: #0c5460;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%);
+    color: #856404;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    color: #721c24;
+}
+
+/* ================================================
+   13. 空状态美化
+   ================================================ */
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-state i {
+    font-size: 64px;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+/* ================================================
+   14. 响应式优化
+   ================================================ */
+
+@media (max-width: 768px) {
+    .small-box h3 {
+        font-size: 32px;
+    }
+    
+    .small-box .icon {
+        font-size: 50px;
+    }
+    
+    .box-body {
+        padding: 15px;
+    }
+    
+    .btn-app {
+        padding: 15px 10px;
+        min-height: 80px;
+    }
+    
+    .btn-app i {
+        font-size: 24px;
+    }
+}
+
+/* ================================================
+   15. 动画效果
+   ================================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.row > div {
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+.row > div:nth-child(1) { animation-delay: 0.05s; }
+.row > div:nth-child(2) { animation-delay: 0.1s; }
+.row > div:nth-child(3) { animation-delay: 0.15s; }
+.row > div:nth-child(4) { animation-delay: 0.2s; }
+.row > div:nth-child(5) { animation-delay: 0.25s; }
+.row > div:nth-child(6) { animation-delay: 0.3s; }
+
+/* ================================================
+   16. Nav Tabs 标签页美化
+   ================================================ */
+
+.nav-tabs {
+    border-bottom: 2px solid #f0f0f0;
+    padding: 0;
+}
+
+.nav-tabs > li {
+    margin-bottom: 0;
+}
+
+.nav-tabs > li > a {
+    border: none;
+    border-radius: 12px 12px 0 0;
+    padding: 12px 25px;
+    margin-right: 5px;
+    color: #666;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+
+.nav-tabs > li > a:hover {
+    background: #f5f7ff;
+    color: #667eea;
+    border-color: transparent;
+}
+
+.nav-tabs > li.active > a,
+.nav-tabs > li.active > a:hover,
+.nav-tabs > li.active > a:focus {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 12px 12px 0 0;
+}
+
+.nav-tabs-custom > .nav-tabs > li:first-child > a {
+    margin-left: 0;
+}
+
+/* Tab Content */
+.tab-content {
+    padding: 20px 0;
+}
+
+.tab-pane {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ================================================
+   17. 表单域美化
+   ================================================ */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.help-block {
+    color: #999;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* ================================================
+   18. 卡片内边距优化
+   ================================================ */
+
+.box-body .form-group {
+    max-width: 600px;
+}
+
+.box-body .form-group.textarea {
+    max-width: 100%;
+}
+
+/* ================================================
+   19. 按钮组美化
+   ================================================ */
+
+.btn-group .btn {
+    border-radius: 8px;
+    margin: 0 2px;
+}
+
+.btn-group .btn:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.btn-group .btn:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+/* ================================================
+   20. 下拉选择框美化
+   ================================================ */
+
+select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 35px;
+}
+
+/* ================================================
+   21. 图片预览美化
+   ================================================ */
+
+.img-thumbnail {
+    border-radius: 10px;
+    border: 2px solid #e8e8e8;
+    padding: 3px;
+    transition: all 0.3s ease;
+}
+
+.img-thumbnail:hover {
+    border-color: #667eea;
+    transform: scale(1.05);
+}
+
+/* ================================================
+   22. 徽章美化
+   ================================================ */
+
+.label {
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+.label-success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.label-danger {
+    background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+}
+
+.label-warning {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.label-info {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.label-default {
+    background: #e8e8e8;
+    color: #666;
+}
+
+/* ================================================
+   23. 输入框组美化
+   ================================================ */
+
+.input-group {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.input-group .form-control {
+    border-radius: 10px 0 0 10px;
+}
+
+.input-group .input-group-addon {
+    background: #f5f5f5;
+    border: 2px solid #e8e8e8;
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+}
+
+/* ================================================
+   24. 加载动画
+   ================================================ */
+
+.loading-overlay {
+    background: rgba(255, 255, 255, 0.9);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ================================================
+   25. 工具提示美化
+   ================================================ */
+
+.tooltip-inner {
+    background: linear-gradient(135deg, #333 0%, #555 100%);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+/* ================================================
+   26. 模态框美化
+   ================================================ */
+
+.modal-content {
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border-radius: 16px 16px 0 0;
+    padding: 20px 25px;
+}
+
+.modal-header .close {
+    color: #fff;
+    opacity: 0.8;
+}
+
+.modal-header .close:hover {
+    opacity: 1;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.modal-footer {
+    padding: 15px 25px;
+    background: #fafafa;
+    border-radius: 0 0 16px 16px;
+}
+
+/* 悬浮效果 */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}

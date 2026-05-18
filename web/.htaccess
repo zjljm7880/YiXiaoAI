@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# 如果请求的是真实文件或目录，直接访问
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# 否则转发到 index.php
+RewriteRule . index.php [L]

@@ -1,0 +1,1502 @@
+{
+    "qus_result_num": 4,
+    "qus_result": [
+        {
+            "qus_type": "3",
+            "qus_location": {
+                "points": [
+                    {
+                        "x": 186,
+                        "y": 205
+                    },
+                    {
+                        "x": 1610,
+                        "y": 231
+                    },
+                    {
+                        "x": 1587,
+                        "y": 601
+                    },
+                    {
+                        "x": 181,
+                        "y": 576
+                    }
+                ]
+            },
+            "qus_probability": 0.8256980777,
+            "qus_element": [
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 193,
+                                "y": 214
+                            },
+                            {
+                                "x": 657,
+                                "y": 218
+                            },
+                            {
+                                "x": 654,
+                                "y": 274
+                            },
+                            {
+                                "x": 191,
+                                "y": 271
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.8803566694,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 215,
+                                "left": 199,
+                                "width": 458,
+                                "height": 57
+                            },
+                            "word_type": "print",
+                            "word": "2.用竖式计算。 (8分)"
+                        }
+                    ],
+                    "elem_type": "0"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 246,
+                                "y": 300
+                            },
+                            {
+                                "x": 405,
+                                "y": 302
+                            },
+                            {
+                                "x": 404,
+                                "y": 344
+                            },
+                            {
+                                "x": 245,
+                                "y": 343
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.9727865458,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 297,
+                                "left": 249,
+                                "width": 154,
+                                "height": 46
+                            },
+                            "word_type": "print",
+                            "word": "85 ×7="
+                        }
+                    ],
+                    "elem_type": "0"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 407,
+                                "y": 295
+                            },
+                            {
+                                "x": 520,
+                                "y": 295
+                            },
+                            {
+                                "x": 518,
+                                "y": 358
+                            },
+                            {
+                                "x": 405,
+                                "y": 357
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.9318563342,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 291,
+                                "left": 407,
+                                "width": 120,
+                                "height": 71
+                            },
+                            "word_type": "handwriting",
+                            "word": "595"
+                        }
+                    ],
+                    "elem_type": "2"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 595,
+                                "y": 302
+                            },
+                            {
+                                "x": 763,
+                                "y": 303
+                            },
+                            {
+                                "x": 762,
+                                "y": 345
+                            },
+                            {
+                                "x": 594,
+                                "y": 344
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.9793478847,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 299,
+                                "left": 591,
+                                "width": 171,
+                                "height": 44
+                            },
+                            "word_type": "print",
+                            "word": "105 ×6="
+                        }
+                    ],
+                    "elem_type": "0"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 763,
+                                "y": 300
+                            },
+                            {
+                                "x": 866,
+                                "y": 300
+                            },
+                            {
+                                "x": 865,
+                                "y": 353
+                            },
+                            {
+                                "x": 762,
+                                "y": 353
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.9122171998,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 296,
+                                "left": 766,
+                                "width": 93,
+                                "height": 54
+                            },
+                            "word_type": "handwriting",
+                            "word": "630"
+                        }
+                    ],
+                    "elem_type": "2"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 930,
+                                "y": 298
+                            },
+                            {
+                                "x": 1106,
+                                "y": 300
+                            },
+                            {
+                                "x": 1104,
+                                "y": 344
+                            },
+                            {
+                                "x": 929,
+                                "y": 343
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.9761099815,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 296,
+                                "left": 930,
+                                "width": 171,
+                                "height": 44
+                            },
+                            "word_type": "print",
+                            "word": "395 ×2="
+                        }
+                    ],
+                    "elem_type": "0"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 1104,
+                                "y": 295
+                            },
+                            {
+                                "x": 1218,
+                                "y": 294
+                            },
+                            {
+                                "x": 1217,
+                                "y": 354
+                            },
+                            {
+                                "x": 1103,
+                                "y": 354
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.8782510757,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 292,
+                                "left": 1102,
+                                "width": 116,
+                                "height": 62
+                            },
+                            "word_type": "handwriting",
+                            "word": "790"
+                        }
+                    ],
+                    "elem_type": "2"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 1294,
+                                "y": 295
+                            },
+                            {
+                                "x": 1469,
+                                "y": 298
+                            },
+                            {
+                                "x": 1467,
+                                "y": 342
+                            },
+                            {
+                                "x": 1293,
+                                "y": 340
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.9705663919,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 294,
+                                "left": 1289,
+                                "width": 173,
+                                "height": 44
+                            },
+                            "word_type": "print",
+                            "word": "260 ×3="
+                        }
+                    ],
+                    "elem_type": "0"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 1479,
+                                "y": 287
+                            },
+                            {
+                                "x": 1599,
+                                "y": 284
+                            },
+                            {
+                                "x": 1599,
+                                "y": 356
+                            },
+                            {
+                                "x": 1479,
+                                "y": 358
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.938139379,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 283,
+                                "left": 1469,
+                                "width": 126,
+                                "height": 71
+                            },
+                            "word_type": "handwriting",
+                            "word": "780"
+                        }
+                    ],
+                    "elem_type": "2"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 237,
+                                "y": 350
+                            },
+                            {
+                                "x": 400,
+                                "y": 349
+                            },
+                            {
+                                "x": 398,
+                                "y": 572
+                            },
+                            {
+                                "x": 235,
+                                "y": 572
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.8173857927,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 351,
+                                "left": 283,
+                                "width": 78,
+                                "height": 57
+                            },
+                            "word_type": "handwriting",
+                            "word": "85"
+                        },
+                        {
+                            "word_location": {
+                                "top": 405,
+                                "left": 249,
+                                "width": 120,
+                                "height": 44
+                            },
+                            "word_type": "handwriting",
+                            "word": "x2"
+                        },
+                        {
+                            "word_location": {
+                                "top": 427,
+                                "left": 312,
+                                "width": 37,
+                                "height": 39
+                            },
+                            "word_type": "handwriting",
+                            "word": "3"
+                        },
+                        {
+                            "word_location": {
+                                "top": 477,
+                                "left": 249,
+                                "width": 134,
+                                "height": 68
+                            },
+                            "word_type": "handwriting",
+                            "word": "595"
+                        }
+                    ],
+                    "elem_type": "2"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 580,
+                                "y": 347
+                            },
+                            {
+                                "x": 751,
+                                "y": 346
+                            },
+                            {
+                                "x": 749,
+                                "y": 575
+                            },
+                            {
+                                "x": 578,
+                                "y": 575
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.8302662969,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 348,
+                                "left": 629,
+                                "width": 94,
+                                "height": 54
+                            },
+                            "word_type": "handwriting",
+                            "word": "105"
+                        },
+                        {
+                            "word_location": {
+                                "top": 402,
+                                "left": 591,
+                                "width": 141,
+                                "height": 62
+                            },
+                            "word_type": "handwriting",
+                            "word": "x26"
+                        },
+                        {
+                            "word_location": {
+                                "top": 441,
+                                "left": 664,
+                                "width": 30,
+                                "height": 33
+                            },
+                            "word_type": "handwriting",
+                            "word": "3"
+                        },
+                        {
+                            "word_location": {
+                                "top": 483,
+                                "left": 609,
+                                "width": 132,
+                                "height": 65
+                            },
+                            "word_type": "handwriting",
+                            "word": "630"
+                        }
+                    ],
+                    "elem_type": "2"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 910,
+                                "y": 348
+                            },
+                            {
+                                "x": 1087,
+                                "y": 347
+                            },
+                            {
+                                "x": 1085,
+                                "y": 577
+                            },
+                            {
+                                "x": 905,
+                                "y": 577
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.7962425351,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 354,
+                                "left": 954,
+                                "width": 108,
+                                "height": 58
+                            },
+                            "word_type": "handwriting",
+                            "word": "395"
+                        },
+                        {
+                            "word_location": {
+                                "top": 421,
+                                "left": 907,
+                                "width": 49,
+                                "height": 47
+                            },
+                            "word_type": "handwriting",
+                            "word": "x"
+                        },
+                        {
+                            "word_location": {
+                                "top": 424,
+                                "left": 1012,
+                                "width": 50,
+                                "height": 37
+                            },
+                            "word_type": "handwriting",
+                            "word": "2"
+                        },
+                        {
+                            "word_location": {
+                                "top": 446,
+                                "left": 957,
+                                "width": 95,
+                                "height": 41
+                            },
+                            "word_type": "handwriting",
+                            "word": "11"
+                        },
+                        {
+                            "word_location": {
+                                "top": 489,
+                                "left": 938,
+                                "width": 134,
+                                "height": 71
+                            },
+                            "word_type": "handwriting",
+                            "word": "790"
+                        }
+                    ],
+                    "elem_type": "2"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 1256,
+                                "y": 354
+                            },
+                            {
+                                "x": 1463,
+                                "y": 351
+                            },
+                            {
+                                "x": 1461,
+                                "y": 567
+                            },
+                            {
+                                "x": 1253,
+                                "y": 570
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.8202631474,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 343,
+                                "left": 1309,
+                                "width": 129,
+                                "height": 61
+                            },
+                            "word_type": "handwriting",
+                            "word": "260"
+                        },
+                        {
+                            "word_location": {
+                                "top": 408,
+                                "left": 1338,
+                                "width": 104,
+                                "height": 60
+                            },
+                            "word_type": "handwriting",
+                            "word": "13"
+                        },
+                        {
+                            "word_location": {
+                                "top": 474,
+                                "left": 1311,
+                                "width": 141,
+                                "height": 70
+                            },
+                            "word_type": "handwriting",
+                            "word": "780"
+                        }
+                    ],
+                    "elem_type": "2"
+                }
+            ],
+            "elem_text": {
+                "answer_text": "780 595 790 630 260 13 780 105 x26 3 630 85 x2 3 595 395 x 2 11 790",
+                "option_text": "",
+                "subqus_text": "",
+                "interpretation_text": "",
+                "stem_text": "2.用竖式计算。 (8分) 260 ×3= 395 ×2= 85 ×7= 105 ×6="
+            }
+        },
+        {
+            "qus_type": "3",
+            "qus_location": {
+                "points": [
+                    {
+                        "x": 188,
+                        "y": 596
+                    },
+                    {
+                        "x": 1451,
+                        "y": 613
+                    },
+                    {
+                        "x": 1445,
+                        "y": 965
+                    },
+                    {
+                        "x": 187,
+                        "y": 952
+                    }
+                ]
+            },
+            "qus_probability": 0.8104979992,
+            "qus_element": [
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 201,
+                                "y": 605
+                            },
+                            {
+                                "x": 710,
+                                "y": 610
+                            },
+                            {
+                                "x": 708,
+                                "y": 664
+                            },
+                            {
+                                "x": 200,
+                                "y": 659
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.9022622108,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 604,
+                                "left": 201,
+                                "width": 502,
+                                "height": 55
+                            },
+                            "word_type": "print",
+                            "word": "3.计算下面各题。 (9分)"
+                        }
+                    ],
+                    "elem_type": "0"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 245,
+                                "y": 691
+                            },
+                            {
+                                "x": 486,
+                                "y": 692
+                            },
+                            {
+                                "x": 484,
+                                "y": 733
+                            },
+                            {
+                                "x": 244,
+                                "y": 732
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.9706708193,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 684,
+                                "left": 250,
+                                "width": 226,
+                                "height": 45
+                            },
+                            "word_type": "print",
+                            "word": "200-66 ×3"
+                        }
+                    ],
+                    "elem_type": "0"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 697,
+                                "y": 690
+                            },
+                            {
+                                "x": 888,
+                                "y": 691
+                            },
+                            {
+                                "x": 887,
+                                "y": 739
+                            },
+                            {
+                                "x": 697,
+                                "y": 738
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.9785925746,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 687,
+                                "left": 702,
+                                "width": 180,
+                                "height": 41
+                            },
+                            "word_type": "print",
+                            "word": "22 ×6 ×4"
+                        }
+                    ],
+                    "elem_type": "0"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 1118,
+                                "y": 686
+                            },
+                            {
+                                "x": 1416,
+                                "y": 685
+                            },
+                            {
+                                "x": 1414,
+                                "y": 733
+                            },
+                            {
+                                "x": 1117,
+                                "y": 734
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.9722283483,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 681,
+                                "left": 1117,
+                                "width": 291,
+                                "height": 50
+                            },
+                            "word_type": "print",
+                            "word": "(336+120)×2"
+                        }
+                    ],
+                    "elem_type": "0"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 240,
+                                "y": 728
+                            },
+                            {
+                                "x": 425,
+                                "y": 728
+                            },
+                            {
+                                "x": 422,
+                                "y": 883
+                            },
+                            {
+                                "x": 238,
+                                "y": 883
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.5049265027,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 717,
+                                "left": 219,
+                                "width": 202,
+                                "height": 61
+                            },
+                            "word_type": "handwriting",
+                            "word": "=200-198"
+                        },
+                        {
+                            "word_location": {
+                                "top": 765,
+                                "left": 206,
+                                "width": 101,
+                                "height": 53
+                            },
+                            "word_type": "handwriting",
+                            "word": "=2"
+                        }
+                    ],
+                    "elem_type": "2"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 655,
+                                "y": 737
+                            },
+                            {
+                                "x": 824,
+                                "y": 737
+                            },
+                            {
+                                "x": 819,
+                                "y": 925
+                            },
+                            {
+                                "x": 651,
+                                "y": 924
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.7489712238,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 723,
+                                "left": 658,
+                                "width": 170,
+                                "height": 49
+                            },
+                            "word_type": "handwriting",
+                            "word": "=132×4"
+                        },
+                        {
+                            "word_location": {
+                                "top": 781,
+                                "left": 649,
+                                "width": 112,
+                                "height": 56
+                            },
+                            "word_type": "handwriting",
+                            "word": "7928"
+                        },
+                        {
+                            "word_location": {
+                                "top": 856,
+                                "left": 668,
+                                "width": 40,
+                                "height": 51
+                            },
+                            "word_type": "handwriting",
+                            "word": "5"
+                        }
+                    ],
+                    "elem_type": "2"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 1084,
+                                "y": 727
+                            },
+                            {
+                                "x": 1289,
+                                "y": 725
+                            },
+                            {
+                                "x": 1286,
+                                "y": 886
+                            },
+                            {
+                                "x": 1083,
+                                "y": 886
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.8355804086,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 717,
+                                "left": 1082,
+                                "width": 188,
+                                "height": 60
+                            },
+                            "word_type": "handwriting",
+                            "word": "=450×2"
+                        },
+                        {
+                            "word_location": {
+                                "top": 767,
+                                "left": 1076,
+                                "width": 161,
+                                "height": 75
+                            },
+                            "word_type": "handwriting",
+                            "word": "=913"
+                        }
+                    ],
+                    "elem_type": "2"
+                }
+            ],
+            "elem_text": {
+                "answer_text": "=200-198 =2 =450×2 =913 =132×4 7928 5",
+                "option_text": "",
+                "subqus_text": "",
+                "interpretation_text": "",
+                "stem_text": "3.计算下面各题。 (9分) (336+120)×2 200-66 ×3 22 ×6 ×4"
+            }
+        },
+        {
+            "qus_type": "3",
+            "qus_location": {
+                "points": [
+                    {
+                        "x": 184,
+                        "y": 1076
+                    },
+                    {
+                        "x": 1673,
+                        "y": 1072
+                    },
+                    {
+                        "x": 1667,
+                        "y": 1545
+                    },
+                    {
+                        "x": 191,
+                        "y": 1550
+                    }
+                ]
+            },
+            "qus_probability": 0.9026313424,
+            "qus_element": [
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 198,
+                                "y": 1086
+                            },
+                            {
+                                "x": 1650,
+                                "y": 1078
+                            },
+                            {
+                                "x": 1646,
+                                "y": 1223
+                            },
+                            {
+                                "x": 201,
+                                "y": 1234
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.9705743194,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 1086,
+                                "left": 199,
+                                "width": 1442,
+                                "height": 56
+                            },
+                            "word_type": "print",
+                            "word": "1.乡村电商直播间每天直播2场,每场能卖出64箱农产品,每箱有3千"
+                        },
+                        {
+                            "word_location": {
+                                "top": 1167,
+                                "left": 250,
+                                "width": 978,
+                                "height": 56
+                            },
+                            "word_type": "print",
+                            "word": "克,该直播间一天共卖出多少千克农产品?(5分)"
+                        }
+                    ],
+                    "elem_type": "0"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 468,
+                                "y": 1234
+                            },
+                            {
+                                "x": 1071,
+                                "y": 1230
+                            },
+                            {
+                                "x": 1071,
+                                "y": 1446
+                            },
+                            {
+                                "x": 469,
+                                "y": 1449
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.2248911262,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 1233,
+                                "left": 570,
+                                "width": 293,
+                                "height": 77
+                            },
+                            "word_type": "handwriting",
+                            "word": "2x64x3"
+                        },
+                        {
+                            "word_location": {
+                                "top": 1302,
+                                "left": 527,
+                                "width": 202,
+                                "height": 60
+                            },
+                            "word_type": "handwriting",
+                            "word": "=128×3"
+                        },
+                        {
+                            "word_location": {
+                                "top": 1341,
+                                "left": 521,
+                                "width": 262,
+                                "height": 87
+                            },
+                            "word_type": "handwriting",
+                            "word": "=384(千克)"
+                        }
+                    ],
+                    "elem_type": "2"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 468,
+                                "y": 1234
+                            },
+                            {
+                                "x": 1071,
+                                "y": 1230
+                            },
+                            {
+                                "x": 1071,
+                                "y": 1446
+                            },
+                            {
+                                "x": 469,
+                                "y": 1449
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.1513001919,
+                    "elem_word": [],
+                    "elem_type": "4"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 498,
+                                "y": 1441
+                            },
+                            {
+                                "x": 1377,
+                                "y": 1436
+                            },
+                            {
+                                "x": 1376,
+                                "y": 1547
+                            },
+                            {
+                                "x": 499,
+                                "y": 1547
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.6815639138,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 1436,
+                                "left": 501,
+                                "width": 874,
+                                "height": 115
+                            },
+                            "word_type": "handwriting",
+                            "word": "答:该直播间一天共卖出38 4千克产品。"
+                        }
+                    ],
+                    "elem_type": "2"
+                }
+            ],
+            "elem_text": {
+                "answer_text": "2x64x3 =128×3 =384(千克) 答:该直播间一天共卖出38 4千克产品。",
+                "option_text": "",
+                "subqus_text": "",
+                "interpretation_text": "",
+                "stem_text": "1.乡村电商直播间每天直播2场,每场能卖出64箱农产品,每箱有3千 克,该直播间一天共卖出多少千克农产品?(5分)"
+            }
+        },
+        {
+            "qus_type": "3",
+            "qus_location": {
+                "points": [
+                    {
+                        "x": 175,
+                        "y": 1556
+                    },
+                    {
+                        "x": 1689,
+                        "y": 1550
+                    },
+                    {
+                        "x": 1687,
+                        "y": 2392
+                    },
+                    {
+                        "x": 182,
+                        "y": 2407
+                    }
+                ]
+            },
+            "qus_probability": 0.7440113425,
+            "qus_element": [
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 191,
+                                "y": 1557
+                            },
+                            {
+                                "x": 1654,
+                                "y": 1555
+                            },
+                            {
+                                "x": 1646,
+                                "y": 1696
+                            },
+                            {
+                                "x": 194,
+                                "y": 1708
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.9423520565,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 1556,
+                                "left": 198,
+                                "width": 1448,
+                                "height": 54
+                            },
+                            "word_type": "print",
+                            "word": "2.星星和爸爸、妈妈三人去吃自助餐,有下面两种付费方式,但不能一起"
+                        },
+                        {
+                            "word_location": {
+                                "top": 1635,
+                                "left": 243,
+                                "width": 294,
+                                "height": 54
+                            },
+                            "word_type": "print",
+                            "word": "使用。 (10分)"
+                        }
+                    ],
+                    "elem_type": "0"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 504,
+                                "y": 1724
+                            },
+                            {
+                                "x": 910,
+                                "y": 1723
+                            },
+                            {
+                                "x": 908,
+                                "y": 1979
+                            },
+                            {
+                                "x": 504,
+                                "y": 1979
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.7039550543,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 1742,
+                                "left": 614,
+                                "width": 184,
+                                "height": 49
+                            },
+                            "word_type": "print",
+                            "word": "前台付款"
+                        },
+                        {
+                            "word_location": {
+                                "top": 1818,
+                                "left": 545,
+                                "width": 308,
+                                "height": 51
+                            },
+                            "word_type": "print",
+                            "word": "成人:127元\/人"
+                        },
+                        {
+                            "word_location": {
+                                "top": 1895,
+                                "left": 546,
+                                "width": 284,
+                                "height": 49
+                            },
+                            "word_type": "print",
+                            "word": "儿童:51元\/人"
+                        }
+                    ],
+                    "elem_type": "4"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 992,
+                                "y": 1716
+                            },
+                            {
+                                "x": 1397,
+                                "y": 1715
+                            },
+                            {
+                                "x": 1396,
+                                "y": 1984
+                            },
+                            {
+                                "x": 993,
+                                "y": 1981
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.6376254559,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 1782,
+                                "left": 1090,
+                                "width": 178,
+                                "height": 48
+                            },
+                            "word_type": "print",
+                            "word": "网络团购"
+                        },
+                        {
+                            "word_location": {
+                                "top": 1859,
+                                "left": 1083,
+                                "width": 190,
+                                "height": 46
+                            },
+                            "word_type": "print",
+                            "word": "115元\/人"
+                        }
+                    ],
+                    "elem_type": "4"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 239,
+                                "y": 2005
+                            },
+                            {
+                                "x": 1222,
+                                "y": 2007
+                            },
+                            {
+                                "x": 1220,
+                                "y": 2071
+                            },
+                            {
+                                "x": 239,
+                                "y": 2071
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.9301610589,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 2002,
+                                "left": 254,
+                                "width": 960,
+                                "height": 59
+                            },
+                            "word_type": "print",
+                            "word": "(1)若星星是儿童,哪种付费方式更省钱?(5分)"
+                        }
+                    ],
+                    "elem_type": "0"
+                },
+                {
+                    "elem_location": {
+                        "points": [
+                            {
+                                "x": 535,
+                                "y": 2087
+                            },
+                            {
+                                "x": 1325,
+                                "y": 2094
+                            },
+                            {
+                                "x": 1325,
+                                "y": 2359
+                            },
+                            {
+                                "x": 534,
+                                "y": 2357
+                            }
+                        ]
+                    },
+                    "elem_probability": 0.6878964305,
+                    "elem_word": [
+                        {
+                            "word_location": {
+                                "top": 2081,
+                                "left": 565,
+                                "width": 223,
+                                "height": 75
+                            },
+                            "word_type": "handwriting",
+                            "word": "115751"
+                        },
+                        {
+                            "word_location": {
+                                "top": 2225,
+                                "left": 625,
+                                "width": 682,
+                                "height": 107
+                            },
+                            "word_type": "handwriting",
+                            "word": "合:调儿童付费最省钱。"
+                        }
+                    ],
+                    "elem_type": "2"
+                }
+            ],
+            "elem_text": {
+                "answer_text": "115751 合:调儿童付费最省钱。",
+                "option_text": "",
+                "subqus_text": "",
+                "interpretation_text": "",
+                "stem_text": "2.星星和爸爸、妈妈三人去吃自助餐,有下面两种付费方式,但不能一起 使用。 (10分) (1)若星星是儿童,哪种付费方式更省钱?(5分)"
+            }
+        }
+    ],
+    "qus_figure": [
+        {
+            "fig_location": {
+                "points": [
+                    {
+                        "x": 184,
+                        "y": 1076
+                    },
+                    {
+                        "x": 1673,
+                        "y": 1072
+                    },
+                    {
+                        "x": 1667,
+                        "y": 1545
+                    },
+                    {
+                        "x": 191,
+                        "y": 1550
+                    }
+                ]
+            }
+        },
+        {
+            "fig_location": {
+                "points": [
+                    {
+                        "x": 186,
+                        "y": 205
+                    },
+                    {
+                        "x": 1610,
+                        "y": 231
+                    },
+                    {
+                        "x": 1587,
+                        "y": 601
+                    },
+                    {
+                        "x": 181,
+                        "y": 576
+                    }
+                ]
+            }
+        },
+        {
+            "fig_location": {
+                "points": [
+                    {
+                        "x": 188,
+                        "y": 596
+                    },
+                    {
+                        "x": 1451,
+                        "y": 613
+                    },
+                    {
+                        "x": 1445,
+                        "y": 965
+                    },
+                    {
+                        "x": 187,
+                        "y": 952
+                    }
+                ]
+            }
+        },
+        {
+            "fig_location": {
+                "points": [
+                    {
+                        "x": 175,
+                        "y": 1556
+                    },
+                    {
+                        "x": 1689,
+                        "y": 1550
+                    },
+                    {
+                        "x": 1687,
+                        "y": 2392
+                    },
+                    {
+                        "x": 182,
+                        "y": 2407
+                    }
+                ]
+            }
+        }
+    ],
+    "direction": 0,
+    "log_id": 2049264092556330851
+}

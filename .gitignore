@@ -1,0 +1,103 @@
+# yii console commands
+/yii
+/yii_test
+/yii_test.bat
+
+# phpstorm project files
+.idea
+
+# vscode project files
+.vscode
+
+# netbeans project files
+nbproject
+
+# zend studio for eclipse project files
+.buildpath
+.project
+.settings
+
+# windows thumbnail cache
+Thumbs.db
+
+# websocket
+start.bat
+
+# composer vendor dir (use composer install instead)
+/vendor
+*/vendor/
+
+# composer itself is not needed
+# composer.phar
+
+# Mac DS_Store Files
+.DS_Store
+
+# phpunit itself is not needed
+phpunit.phar
+# local phpunit config
+/phpunit.xml
+
+# vagrant runtime
+/.vagrant
+
+# ignore generated files
+/frontend/web/index.php
+/frontend/web/index-test.php
+/frontend/web/robots.txt
+/backend/web/index.php
+/backend/web/index-test.php
+/backend/web/robots.txt
+/api/web/index.php
+
+# runtime and logs
+*/runtime/*
+*/logs/*
+*.log
+*.tmp
+
+# temporary test scripts in root and subdirectories
+check_*.php
+add_*.php
+analyze_*.php
+test_*.php
+compare_*.php
+api_test.php
+
+# workbuddy memory (AI assistant files)
+.workbuddy/
+
+# built assets (should be generated, not committed)
+web/tutor/assets/*
+web/tutor/dist/*
+
+# environment config
+.env
+*.env
+
+# large zip files and documents
+*.zip
+*.docx
+*.doc
+AI辅助教学*.zip
+AI教学系统_*.zip
+
+# backup files
+*.bak
+*_bak.*
+
+# node_modules
+*/node_modules/*
+
+# Mac files
+.DS_Store
+
+# API test files
+api/web/opcache_reset.php
+api/web/oc.php
+api/web/test_*.php
+
+# Redis cache scripts
+clear_*.php
+update_config.php
+AI教学系统_TutorPro模块_20260518/

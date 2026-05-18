@@ -1,0 +1,7 @@
+=== Test Download PaddleVL Result ===
+URL: https://xmind-parser.bj.bcebos.com/vlm_cloud/parseResult/task-o6vHxNele74KzRzqGosj33hRgCKonfh0/file-...
+HTTP Code: 200
+Response size: 19892 bytes
+JSON keys: file_name, file_id, pdf_data, pages, chunks
+SUCCESS! Parsed data structure:
+Saved to paddlevl_result.json

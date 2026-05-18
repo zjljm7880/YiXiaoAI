@@ -1,0 +1,34 @@
+13:21:23 1. Loading Yii...
+13:21:23 2. Yii loaded
+13:21:23 3. Creating console application...
+13:21:23 4. Application created
+13:21:23 5. Getting DB...
+13:21:23 6. DB connected
+13:21:23 7. Running query...
+13:21:23 8. Query done, found 5 tasks
+
+=== Task ID: 47 ===
+Submit Status: pending
+Result Status: success
+Questions count: 0, Details count: 30
+
+=== Task ID: 46 ===
+Submit Status: pending
+Result Status: success
+Questions count: 0, Details count: 27
+
+=== Task ID: 45 ===
+Submit Status: pending
+Result Status: pending
+
+=== Task ID: 44 ===
+Submit Status: pending
+Result Status: success
+Questions count: 0, Details count: 28
+
+=== Task ID: 43 ===
+Submit Status: pending
+Result Status: success
+Questions count: 0, Details count: 28
+
+Done!
