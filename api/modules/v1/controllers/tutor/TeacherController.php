@@ -24,6 +24,9 @@ class TeacherController extends OnAuthController
         'lesson-plan-generate',
         'lesson-plan-upload-material',
         'lesson-plan-generate-ppt',
+        'generate-ppt',
+        'lesson-plan-refine',
+        'lesson-plan-export',
         'lesson-plan-list',
         'lesson-plan-detail',
         'exam-compose',
@@ -63,6 +66,8 @@ class TeacherController extends OnAuthController
         $verbs['lesson-plan-generate'] = ['POST'];
         $verbs['lesson-plan-upload-material'] = ['POST'];
         $verbs['lesson-plan-generate-ppt'] = ['POST'];
+        $verbs['lesson-plan-refine'] = ['POST'];
+        $verbs['lesson-plan-export'] = ['POST'];
         $verbs['lesson-plan-list'] = ['GET'];
         $verbs['lesson-plan-detail'] = ['GET'];
         $verbs['exam-compose'] = ['POST'];
@@ -568,6 +573,98 @@ class TeacherController extends OnAuthController
     }
 
     /**
+     * 细化教案片段
+     *
+     * POST /v1/tutor/lesson-plan/refine
+     * Body: { section, index, original, requirement, subject, grade_level }
+     */
+    public function actionLessonPlanRefine()
+    {
+        $post = Yii::$app->request->post();
+        $section = trim($post['section'] ?? '');
+        $index = intval($post['index'] ?? -1);
+        $original = $post['original'] ?? '';
+        $requirement = trim($post['requirement'] ?? '');
+        $subject = $post['subject'] ?? 'math';
+        $gradeLevel = $post['grade_level'] ?? '初中';
+
+        if (empty($section) || empty($requirement)) {
+            return ResultHelper::json(422, '缺少必要参数');
+        }
+
+        $subjectMap = [
+            'chinese' => '语文', 'math' => '数学', 'english' => '英语',
+            'physics' => '物理', 'chemistry' => '化学', 'biology' => '生物',
+        ];
+        $subjectName = $subjectMap[$subject] ?? $subject;
+        $gradeLevel = $this->convertGradeToChinese($gradeLevel);
+
+        try {
+            $refined = \addons\TutorPro\common\services\QianfanServiceV2::refineSection(
+                $section, $original, $requirement, $subject, $gradeLevel
+            );
+
+            if (empty($refined)) {
+                return ResultHelper::json(500, '细化失败，请重试');
+            }
+
+            return ResultHelper::json(200, 'ok', [
+                'section' => $section,
+                'index' => $index,
+                'original' => $original,
+                'refined' => $refined,
+            ]);
+        } catch (\Exception $e) {
+            return ResultHelper::json(500, '细化失败: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * 导出教案（Word格式）
+     *
+     * POST /v1/tutor/lesson-plan/export
+     * Body: { lesson_plan: JSON string }
+     */
+    public function actionLessonPlanExport()
+    {
+        $post = Yii::$app->request->post();
+
+        $lessonPlan = null;
+        $lessonPlanJson = $post['lesson_plan'] ?? null;
+        if ($lessonPlanJson) {
+            $lessonPlan = is_string($lessonPlanJson) ? json_decode($lessonPlanJson, true) : $lessonPlanJson;
+        }
+
+        if (!$lessonPlan) {
+            $rawBody = Yii::$app->request->getRawBody();
+            if ($rawBody) {
+                $data = json_decode($rawBody, true);
+                $lessonPlan = $data['lesson_plan'] ?? $data;
+            }
+        }
+
+        if (!$lessonPlan || empty($lessonPlan['title'])) {
+            return ResultHelper::json(422, '缺少教案数据');
+        }
+
+        // 生成 HTML 并以 Word 格式下载
+        $controller = new \addons\TutorPro\api\controllers\LessonPlanController('lesson-plan', Yii::$app);
+        $html = $controller->generateWordHtml($lessonPlan);
+
+        $title = $lessonPlan['title'] ?? '教案';
+        $filename = '教案_' . $title . '_' . date('YmdHis');
+
+        $response = Yii::$app->response;
+        $response->format = \yii\web\Response::FORMAT_RAW;
+        $response->headers->set('Content-Type', 'application/ms-word');
+        $response->headers->set('Content-Disposition', 'attachment; filename="' . urlencode($filename) . '.doc"');
+        $response->headers->set('Cache-Control', 'max-age=0');
+        $response->content = $html;
+
+        return $response;
+    }
+
+    /**
      * 生成教案PPT
      *
      * POST /v1/teacher/lesson-plan/generate-ppt
@@ -577,79 +674,46 @@ class TeacherController extends OnAuthController
     public function actionGeneratePpt()
     {
         $post = Yii::$app->request->post();
+        $rawBody = Yii::$app->request->getRawBody();
 
         $lessonPlan = $post['lesson_plan'] ?? null;
+        if (empty($lessonPlan) && $rawBody) {
+            $data = json_decode($rawBody, true);
+            $lessonPlan = $data['lesson_plan'] ?? $data;
+        }
+
         if (empty($lessonPlan)) {
             return ResultHelper::json(422, '请提供教案数据');
         }
 
-        // subject / gradeLevel 直接从教案数据中取
-        $subjectRaw = $lessonPlan['subject'] ?? ($post['subject'] ?? 'math');
-        $gradeLevel = $lessonPlan['gradeLevel'] ?? ($post['gradeLevel'] ?? '初一');
-        $topic      = $lessonPlan['title'] ?? ($post['topic'] ?? '教案');
+        $topic = $lessonPlan['title'] ?? '教案';
+        $filename = 'PPT_' . date('YmdHis') . '_' . uniqid();
 
-        // 科目名称映射（若已是中文则不变）
-        $subjectMap = [
-            'chinese' => '语文', 'math' => '数学', 'english' => '英语',
-            'physics' => '物理', 'chemistry' => '化学', 'history' => '历史',
-            'geography' => '地理', 'biology' => '生物', 'politics' => '政治',
-        ];
-        $subjectName = $subjectMap[$subjectRaw] ?? $subjectRaw;
-        $gradeLevel  = $this->convertGradeToChinese($gradeLevel);
+        // 百度PPT API需要较长等待时间
+        set_time_limit(300);
 
         try {
-            // 调用Python脚本生成PPT
-            $scriptPath = Yii::getAlias('@addons/TutorPro/scripts/generate_ppt.py');
-            $lessonPlanJson = json_encode($lessonPlan, JSON_UNESCAPED_UNICODE);
+            $pptxFile = $this->buildPptx($lessonPlan, $filename);
 
-            // 转义JSON中的引号
-            $lessonPlanJson = addslashes($lessonPlanJson);
-
-            $command = sprintf(
-                'python "%s" "%s" "%s" "%s" "%s" 2>&1',
-                $scriptPath,
-                $lessonPlanJson,
-                escapeshellarg($topic),
-                escapeshellarg($subjectName),
-                escapeshellarg($gradeLevel)
-            );
-
-            $output = [];
-            $returnCode = 0;
-            exec($command, $output, $returnCode);
-
-            $outputStr = implode("\n", $output);
-            Yii::info("PPT生成命令输出: {$outputStr}", __METHOD__);
-
-            if ($returnCode !== 0) {
-                throw new \Exception("PPT生成失败: {$outputStr}");
+            if (!$pptxFile || !file_exists($pptxFile)) {
+                return ResultHelper::json(500, 'PPT生成失败');
             }
 
-            // 解析输出获取文件路径
-            $pptPath = null;
-            foreach ($output as $line) {
-                if (strpos($line, 'PPT生成成功:') !== false) {
-                    $pptPath = trim(str_replace('PPT生成成功:', '', $line));
-                    break;
-                }
+            // 移动到 web/uploads/ppt 目录
+            $uploadDir = Yii::getAlias('@webroot') . '/uploads/ppt';
+            if (!is_dir($uploadDir)) {
+                mkdir($uploadDir, 0755, true);
             }
+            $safeName = $filename . '.pptx';
+            $destPath = $uploadDir . '/' . $safeName;
+            copy($pptxFile, $destPath);
+            unlink($pptxFile);
 
-            if (!$pptPath || !file_exists($pptPath)) {
-                throw new \Exception("PPT文件未生成");
-            }
-
-            // 生成下载URL
-            $downloadUrl = str_replace(
-                Yii::getAlias('@webroot'),
-                Yii::$app->request->getHostInfo(),
-                $pptPath
-            );
-            $downloadUrl = str_replace('\\', '/', $downloadUrl);
+            $downloadUrl = Yii::$app->request->getHostInfo() . '/api/uploads/ppt/' . $safeName;
 
             return ResultHelper::json(200, 'PPT生成成功', [
                 'download_url' => $downloadUrl,
-                'file_path' => $pptPath,
-                'file_name' => basename($pptPath),
+                'file_name' => $safeName,
             ]);
 
         } catch (\Exception $e) {
@@ -659,7 +723,30 @@ class TeacherController extends OnAuthController
     }
 
     /**
-     * 智能组卷
+     * 生成 PPTX 文件（PHP 原生 XML/ZIP 方式）
+     */
+    protected function buildPptx($lessonPlan, $filename)
+    {
+        try {
+            return \addons\TutorPro\common\services\PptGeneratorService::generate($lessonPlan, $filename);
+        } catch (\Exception $e) {
+            Yii::error('PPT生成失败: ' . $e->getMessage(), __METHOD__);
+            return false;
+        }
+    }
+
+    protected function removeDir($dir)
+    {
+        if (!is_dir($dir)) return;
+        $items = array_diff(scandir($dir), ['.', '..']);
+        foreach ($items as $item) {
+            $path = $dir . '/' . $item;
+            is_dir($path) ? $this->removeDir($path) : unlink($path);
+        }
+        rmdir($dir);
+    }
+
+    /**
      *
      * POST /v1/teacher/exam/compose
      * Body: { subject, gradeLevel, examName, totalQuestions, difficulty: {easy, medium, hard}, knowledgePoints: [], questionTypes: [] }

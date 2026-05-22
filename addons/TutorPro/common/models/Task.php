@@ -829,7 +829,49 @@ class Task extends ActiveRecord
             ], ['task_id' => $taskId])
             ->execute();
     }
-    
+
+    /**
+     * 将 LLM 生成的答案更新到 standard_result JSON 中
+     *
+     * @param string $taskId 任务ID
+     * @param array $answers [{num: 1, correct_answer: "..."}, ...]
+     * @return bool
+     */
+    public static function updateStandardResultAnswers($taskId, array $answers)
+    {
+        if (empty($answers)) {
+            return false;
+        }
+
+        $task = self::findByTaskId($taskId);
+        if (!$task) return false;
+
+        $standard = json_decode($task->standard_result, true) ?: [];
+
+        // 在 slots 和 questions 两个数组中都更新
+        foreach (['slots', 'questions', 'details'] as $key) {
+            if (empty($standard[$key])) continue;
+            foreach ($standard[$key] as &$item) {
+                $num = $item['num'] ?? $item['question_id'] ?? null;
+                foreach ($answers as $ans) {
+                    $ansNum = $ans['num'] ?? null;
+                    if ($ansNum !== null && $num == $ansNum && !empty($ans['correct_answer'])) {
+                        $item['correct_answer'] = $ans['correct_answer'];
+                    }
+                }
+            }
+            unset($item);
+        }
+
+        $tableName = self::getTableName();
+        return Yii::$app->db->createCommand()
+            ->update($tableName, [
+                'standard_result' => json_encode($standard, JSON_UNESCAPED_UNICODE),
+                'updated_at' => time(),
+            ], ['task_id' => $taskId])
+            ->execute();
+    }
+
     /**
      */
     public static function incrementRetryCount($taskId)

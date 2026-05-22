@@ -4,6 +4,8 @@ namespace addons\TutorPro\api\controllers;
 
 use Yii;
 use yii\web\Response;
+use addons\TutorPro\common\services\QianfanServiceV2;
+use addons\TutorPro\common\services\PptGeneratorService;
 
 /**
  * 教师端教案控制器
@@ -119,9 +121,46 @@ class LessonPlanController extends BaseController
             ]
         ];
     }
-    
     /**
-     * 导出教案（Word/PPT）
+     * 细化教案片段
+     */
+    public function actionRefine()
+    {
+        $request = Yii::$app->request;
+        $section = $request->post('section', '');
+        $index = intval($request->post('index', -1));
+        $original = $request->post('original', '');
+        $requirement = $request->post('requirement', '');
+        $subject = $request->post('subject', 'math');
+        $gradeLevel = $request->post('grade_level', '初中');
+
+        if (empty($section) || empty($requirement)) {
+            return $this->error('缺少必要参数');
+        }
+
+        if (!QianfanServiceV2::isConfigured()) {
+            return $this->error('AI服务未配置');
+        }
+
+        try {
+            $refined = QianfanServiceV2::refineSection($section, $original, $requirement, $subject, $gradeLevel);
+
+            if (empty($refined)) {
+                return $this->error('细化失败，请重试');
+            }
+
+            return $this->success([
+                'section' => $section,
+                'index' => $index,
+                'original' => $original,
+                'refined' => $refined,
+            ]);
+        } catch (\Exception $e) {
+            return $this->error('细化失败: ' . $e->getMessage());
+        }
+    }
+
+/**     * 导出教案（Word/PPT）
      */
     public function actionExport()
     {
@@ -199,7 +238,7 @@ class LessonPlanController extends BaseController
     /**
      * 生成Word HTML内容
      */
-    protected function generateWordHtml($lessonPlan)
+    public function generateWordHtml($lessonPlan)
     {
         $title = $lessonPlan['title'] ?? '教案';
         $subject = $lessonPlan['subject'] ?? '';
@@ -300,179 +339,31 @@ class LessonPlanController extends BaseController
      */
     protected function exportToPpt($lessonPlan, $filename)
     {
-        // 生成简单的PPTX文件
-        $pptxFile = $this->generatePptx($lessonPlan, $filename);
-        
+        try {
+            $pptxFile = PptGeneratorService::generate($lessonPlan, $filename);
+        } catch (\Exception $e) {
+            return $this->error('PPT生成失败: ' . $e->getMessage());
+        }
+
         if (file_exists($pptxFile)) {
-            // 使用Yii2的sendFile方法发送文件
             return Yii::$app->response->sendFile($pptxFile, $filename . '.pptx')->on(Response::EVENT_AFTER_SEND, function() use ($pptxFile) {
-                unlink($pptxFile); // 发送后删除临时文件
+                unlink($pptxFile);
             });
         } else {
             return $this->error('PPT生成失败');
         }
     }
-    
+
     /**
-     * 生成PPTX文件
+     * 生成PPTX文件（使用 PHPPresentation）
      */
-    protected function generatePptx($lessonPlan, $filename)
+    public function generatePptx($lessonPlan, $filename)
     {
-        $title = $lessonPlan['title'] ?? '教案';
-        $subject = $lessonPlan['subject'] ?? '';
-        $gradeLevel = $lessonPlan['gradeLevel'] ?? ($lessonPlan['grade_level'] ?? '');
-        
-        $subjectMap = [
-            'math' => '数学',
-            'chinese' => '语文',
-            'english' => '英语',
-            'physics' => '物理',
-            'chemistry' => '化学',
-            'biology' => '生物',
-        ];
-        $subjectName = $subjectMap[$subject] ?? $subject;
-        
-        // 创建临时目录
-        $tempDir = sys_get_temp_dir() . '/pptx_' . uniqid();
-        mkdir($tempDir, 0777, true);
-        
-        // 创建必要的子目录
-        $dirs = [
-            $tempDir . '/_rels',
-            $tempDir . '/ppt',
-            $tempDir . '/ppt/slides',
-            $tempDir . '/ppt/slides/_rels',
-            $tempDir . '/ppt/_rels',
-        ];
-        
-        foreach ($dirs as $dir) {
-            mkdir($dir, 0777, true);
-        }
-        
-        // [Content_Types].xml
-        $contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-<Default Extension="xml" ContentType="application/xml"/>
-<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
-<Override PartName="/ppt/slides/slide1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
-</Types>';
-        file_put_contents($tempDir . '/[Content_Types].xml', $contentTypes);
-        
-        // _rels/.rels
-        $rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>
-</Relationships>';
-        file_put_contents($tempDir . '/_rels/.rels', $rels);
-        
-        // ppt/presentation.xml
-        $presentation = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
-<p:sldIdLst>
-<p:sldId id="256" r:id="rId1"/>
-</p:sldIdLst>
-<p:sldSz cx="9144000" cy="6858000"/>
-</p:presentation>';
-        file_put_contents($tempDir . '/ppt/presentation.xml', $presentation);
-        
-        // ppt/_rels/presentation.xml.rels
-        $presRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide1.xml"/>
-</Relationships>';
-        file_put_contents($tempDir . '/ppt/_rels/presentation.xml.rels', $presRels);
-        
-        // 生成幻灯片1：封面
-        $slide1 = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
-<p:cSld>
-<p:spTree>
-<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
-<p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></a:xfrm></p:grpSpPr>
-<p:sp>
-<p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="ctrTitle"/></p:nvPr></p:nvSpPr>
-<p:spPr/>
-<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:t>' . htmlspecialchars($title) . '</a:t></a:r></a:p></p:txBody>
-</p:sp>
-<p:sp>
-<p:nvSpPr><p:cNvPr id="3" name="Subtitle"/><p:cNvSpPr/><p:nvPr><p:ph type="subTitle"/></p:nvPr></p:nvSpPr>
-<p:spPr/>
-<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:t>' . htmlspecialchars($subjectName . ' - ' . $gradeLevel) . '</a:t></a:r></a:p></p:txBody>
-</p:sp>
-</p:spTree>
-</p:cSld>
-</p:sld>';
-        file_put_contents($tempDir . '/ppt/slides/slide1.xml', $slide1);
-        
-        // 打包成ZIP
-        $zipFile = sys_get_temp_dir() . '/' . $filename . '.pptx';
-        $this->zipDirectory($tempDir, $zipFile);
-        
-        // 清理临时目录
-        $this->removeDirectory($tempDir);
-        
-        return $zipFile;
-    }
-    
-    /**
-     * 递归删除目录
-     */
-    protected function removeDirectory($dir)
-    {
-        if (!is_dir($dir)) {
-            return;
-        }
-        $files = array_diff(scandir($dir), ['.', '..']);
-        foreach ($files as $file) {
-            $path = $dir . '/' . $file;
-            (is_dir($path)) ? $this->removeDirectory($path) : unlink($path);
-        }
-        return rmdir($dir);
-    }
-    
-    /**
-     * 打包目录为ZIP
-     */
-    protected function zipDirectory($source, $destination)
-    {
-        if (!extension_loaded('zip')) {
+        try {
+            return PptGeneratorService::generate($lessonPlan, $filename);
+        } catch (\Exception $e) {
             return false;
         }
-        
-        $zip = new \ZipArchive();
-        if (!$zip->open($destination, \ZipArchive::CREATE | \ZipArchive::OVERWRITE)) {
-            return false;
-        }
-        
-        $source = str_replace('\\', '/', realpath($source));
-        
-        if (is_dir($source) === true) {
-            $files = new \RecursiveIteratorIterator(
-                new \RecursiveDirectoryIterator($source),
-                \RecursiveIteratorIterator::SELF_FIRST
-            );
-            
-            foreach ($files as $file) {
-                $file = str_replace('\\', '/', $file);
-                
-                $fileName = basename($file);
-                if ($fileName === '.' || $fileName === '..') {
-                    continue;
-                }
-                
-                $file = realpath($file);
-                $file = str_replace('\\', '/', $file);
-                $relativePath = str_replace($source . '/', '', $file);
-                
-                if (is_dir($file) === true) {
-                    $zip->addEmptyDir($relativePath);
-                } else if (is_file($file) === true) {
-                    $zip->addFile($file, $relativePath);
-                }
-            }
-        }
-        
-        return $zip->close();
     }
 }
+

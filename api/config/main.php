@@ -63,14 +63,16 @@ return [
             'showScriptName' => false,
             // 自定义路由规则
             'rules' => [
-                // 教案生成相关路由
+                // 教案生成相关路由（原有路由保持不变）
                 'v1/tutor/lesson-plan/generate' => 'v1/tutor/lesson-plan/generate',
                 'v1/tutor/lesson-plan/upload-material' => 'v1/tutor/lesson-plan/upload-material',
-                'v1/tutor/lesson-plan/generate-ppt' => 'v1/tutor/lesson-plan/generate-ppt',
                 'v1/tutor/lesson-plan/list' => 'v1/tutor/lesson-plan/list',
                 'v1/tutor/lesson-plan/detail' => 'v1/tutor/lesson-plan/detail',
-                'v1/tutor/lesson-plan/export' => 'v1/tutor/lesson-plan/export',
                 'v1/tutor/lesson-plan/delete' => 'v1/tutor/lesson-plan/delete',
+                // 教案路由（映射到 TeacherController）
+                'v1/tutor/lesson-plan/generate-ppt' => 'v1/tutor/teacher/generate-ppt',
+                'v1/tutor/lesson-plan/refine' => 'v1/tutor/teacher/lesson-plan-refine',
+                'v1/tutor/lesson-plan/export' => 'v1/tutor/teacher/lesson-plan-export',
                 // 认证相关路由
                 'v1/tutor/auth/login' => 'v1/tutor/auth/login',
                 'v1/tutor/auth/info' => 'v1/tutor/auth/info',

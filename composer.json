@@ -1,7 +1,14 @@
 {
     "name": "jianyan74/rageframe3",
     "description": "一个基于 Yii2 高级框架的快速开发应用引擎",
-    "keywords": ["yii2", "framework", "advanced", "wechat", "rageframe", "rageframe3"],
+    "keywords": [
+        "yii2",
+        "framework",
+        "advanced",
+        "wechat",
+        "rageframe",
+        "rageframe3"
+    ],
     "homepage": "http://www.rageframe.com/",
     "type": "project",
     "license": "Apache-2.0",
@@ -70,7 +77,8 @@
         "php-di/php-di": "^6.4",
         "ext-bcmath": "*",
         "ext-json": "*",
-        "ext-zip": "*"
+        "ext-zip": "*",
+        "phpoffice/phppresentation": "^1.0"
     },
     "require-dev": {
         "yiisoft/yii2-debug": "~2.1.0",
@@ -100,10 +108,14 @@
             "addons\\TutorPro\\": "addons/TutorPro"
         }
     },
-    "repositories": [
-        {
+    "repositories": {
+        "packagist": {
+            "type": "composer",
+            "url": "https://mirrors.aliyun.com/composer/"
+        },
+        "0": {
             "type": "composer",
             "url": "https://asset-packagist.org"
         }
-    ]
+    }
 }

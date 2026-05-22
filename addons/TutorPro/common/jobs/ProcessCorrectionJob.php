@@ -9,6 +9,7 @@ use addons\TutorPro\common\models\Task;
 use addons\TutorPro\common\services\EduTutorService;
 use addons\TutorPro\common\services\DataFusionService;
 use addons\TutorPro\common\services\DataFusionServiceV2;
+use addons\TutorPro\common\services\DataFusionServiceV3;
 use addons\TutorPro\common\services\PaddleVLService;
 use addons\TutorPro\common\services\BaiduCorrectionService;
 
@@ -452,13 +453,13 @@ class ProcessCorrectionJob extends BaseObject implements JobInterface
             }
 
             // ============================================================
-            // 阶段3: V2数据融合
+            // 阶段3: V3数据融合
             // ============================================================
 
-            Yii::info("开始V2数据融合: {$taskId}", 'tutor');
-            $fusionServiceV2 = new DataFusionServiceV2();
+            Yii::info("开始V3数据融合: {$taskId}", 'tutor');
+            $fusionServiceV3 = new DataFusionServiceV3();
 
-            $fusionResult = $fusionServiceV2->fuse(
+            $fusionResult = $fusionServiceV3->fuse(
                 $taskId,
                 $paddleResult['success'] ? $paddleResult : null,
                 $paperCutResult['success'] ? $paperCutResult : null,

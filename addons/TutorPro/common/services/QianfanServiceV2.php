@@ -203,6 +203,129 @@ class QianfanServiceV2
     }
 
     /**
+     * 批量生成题目的正确答案
+     *
+     * @param array $questionStems 题干列表 [{num: 1, stem: "..."}, ...]
+     * @param string $subject 科目
+     * @param int $gradeLevel 年级
+     * @return array [{num: 1, correct_answer: "..."}, ...]
+     */
+    public static function generateCorrectAnswers(array $questionStems, string $subject = 'math', int $gradeLevel = 7): array
+    {
+        if (empty($questionStems)) {
+            return [];
+        }
+
+        $subjectMap = [
+            'chinese' => '语文', 'math' => '数学', 'english' => '英语',
+            'physics' => '物理', 'chemistry' => '化学', 'biology' => '生物',
+            'history' => '历史', 'geography' => '地理', 'politics' => '政治',
+        ];
+        $subjectName = $subjectMap[$subject] ?? $subject;
+        $gradeName = $gradeLevel <= 6 ? '小学' : ($gradeLevel <= 9 ? '初中' : '高中');
+
+        $questionList = [];
+        foreach ($questionStems as $i => $q) {
+            $num = $q['num'] ?? ($i + 1);
+            $stem = mb_substr($q['stem'] ?? '', 0, 300);
+            $questionList[] = "第{$num}题：{$stem}";
+        }
+
+        $systemPrompt = "你是一名专业的{$subjectName}老师。根据题目内容给出正确答案。要求：\n"
+            . "1. 只返回答案本身，不要解题过程\n"
+            . "2. 计算题只写最终数字结果\n"
+            . "3. 如果题目信息不完整无法确定答案，correct_answer 设为空字符串\n"
+            . "4. 严格返回 JSON 数组格式";
+
+        $userPrompt = "请为以下{$gradeName}{$subjectName}题目给出正确答案：\n\n"
+            . implode("\n\n", $questionList)
+            . "\n\n请返回 JSON 数组，格式：[{\"num\": 题号, \"correct_answer\": \"答案\"}]";
+
+        try {
+            $response = self::chat([
+                ['role' => 'system', 'content' => $systemPrompt],
+                ['role' => 'user', 'content' => $userPrompt],
+            ], '', 0.2);
+
+            if (preg_match('/\[[\s\S]*\]/', $response, $matches)) {
+                $answers = json_decode($matches[0], true) ?: [];
+                return $answers;
+            }
+
+            return [];
+        } catch (\Exception $e) {
+            Yii::warning('千帆答案生成失败: ' . $e->getMessage(), 'tutor');
+            return [];
+        }
+    }
+
+    /**
+     * 细化教案的某个片段
+     */
+    public static function refineSection(string $section, string $original, string $requirement, string $subject = 'math', string $gradeLevel = '初中'): string
+    {
+        $subjectMap = [
+            'chinese' => '语文', 'math' => '数学', 'english' => '英语',
+            'physics' => '物理', 'chemistry' => '化学', 'biology' => '生物',
+        ];
+        $subjectName = $subjectMap[$subject] ?? $subject;
+
+        $sectionNames = [
+            'objectives' => '教学目标', 'contents' => '教学内容',
+            'exercises' => '课堂练习', 'homework' => '课后作业',
+        ];
+        $sectionName = $sectionNames[$section] ?? '教案内容';
+
+        $systemPrompt = "你是一名资深{$subjectName}教师。教师对教案中「{$sectionName}」部分不满意，希望按其要求进行细化。"
+            . "请在保留原有要点的基础上，根据教师的补充要求，使内容更加丰富、具体、可操作。"
+            . "直接输出细化后的内容，不要加标题或编号前缀，不要解释你的修改。";
+
+        $userPrompt = "【原始内容】\n{$original}\n\n【教师的细化要求】\n{$requirement}\n\n请根据要求细化以上「{$sectionName}」部分的内容。";
+
+        try {
+            return trim(self::chat([
+                ['role' => 'system', 'content' => $systemPrompt],
+                ['role' => 'user', 'content' => $userPrompt],
+            ], '', 0.5));
+        } catch (\Exception $e) {
+            Yii::warning('教案细化失败: ' . $e->getMessage(), 'tutor');
+            return '';
+        }
+    }
+
+    /**
+     * 将教案内容转换为适合PPT展示的简短要点
+     */
+    public static function generatePptSlides(array $lessonPlan): array
+    {
+        $slides = [];
+        $title = $lessonPlan['title'] ?? '教案';
+        $subject = $lessonPlan['subject'] ?? '';
+        $gradeLevel = $lessonPlan['gradeLevel'] ?? ($lessonPlan['grade_level'] ?? '');
+
+        $slides[] = ['title' => $title, 'bullets' => [$subject . ' · ' . $gradeLevel]];
+
+        if (!empty($lessonPlan['objectives'])) {
+            $slides[] = ['title' => '教学目标', 'bullets' => $lessonPlan['objectives']];
+        }
+        foreach ($lessonPlan['contents'] ?? [] as $c) {
+            $sTitle = is_array($c) ? ($c['title'] ?? '教学内容') : '教学内容';
+            $desc = is_array($c) ? ($c['description'] ?? '') : '';
+            $bullets = array_filter(array_map('trim', explode("\n", $desc)));
+            if (empty($bullets)) $bullets = [$desc];
+            $slides[] = ['title' => $sTitle, 'bullets' => array_slice($bullets, 0, 6)];
+        }
+        if (!empty($lessonPlan['exercises'])) {
+            $slides[] = ['title' => '课堂练习', 'bullets' => $lessonPlan['exercises']];
+        }
+        if (!empty($lessonPlan['homework'])) {
+            $slides[] = ['title' => '课后作业', 'bullets' => $lessonPlan['homework']];
+        }
+
+        return $slides;
+    }
+
+    /**
      * 生成教案
      *
      * @param string $topic 课题

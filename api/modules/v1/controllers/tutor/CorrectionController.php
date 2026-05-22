@@ -901,6 +901,29 @@ class CorrectionController extends OnAuthController
         }
         unset($q);
 
+        // 对缺失正确答案的题目，调用千帆 LLM 批量生成并缓存
+        $hasMissingAnswer = false;
+        foreach ($questions as $q) {
+            if (empty($q['correct_answer']) && !empty($q['stem'])) {
+                $hasMissingAnswer = true;
+                break;
+            }
+        }
+        if ($hasMissingAnswer && QianfanServiceV2::isConfigured()) {
+            try {
+                $generatedAnswers = $this->generateMissingAnswers(
+                    $questions,
+                    $task->subject,
+                    $task->grade_level ?: 7
+                );
+                if (!empty($generatedAnswers)) {
+                    Task::updateStandardResultAnswers($task->task_id, $generatedAnswers);
+                }
+            } catch (\Exception $e) {
+                Yii::warning('LLM答案生成失败: ' . $e->getMessage(), 'tutor');
+            }
+        }
+
         // summary：如果从 raw_paper_cut 提取了题目，更新 total
         $summary['total'] = $summary['total'] > 0 ? $summary['total'] : count($questions ?? []);
         $summary['total_questions'] = $summary['total'];
@@ -1299,8 +1322,12 @@ class CorrectionController extends OnAuthController
                         $slotLocations[$slotIdx] = $slot['location'];
                     } elseif (!empty($slot['handwritingArea'])) {
                         $ha = $slot['handwritingArea'];
-                        // 将 handwritingArea 转换为 location 格式
+                        // 将 handwritingArea 转换为 location 格式（保留完整矩形信息）
                         $slotLocations[$slotIdx] = [
+                            'left_x' => $ha['left_x'] ?? 0,
+                            'left_y' => $ha['left_y'] ?? 0,
+                            'right_x' => $ha['right_x'] ?? 0,
+                            'right_y' => $ha['right_y'] ?? 0,
                             'left' => $ha['left_x'] ?? 0,
                             'top' => $ha['left_y'] ?? 0,
                             'width' => ($ha['right_x'] ?? 0) - ($ha['left_x'] ?? 0),
@@ -1403,51 +1430,46 @@ class CorrectionController extends OnAuthController
             
             // 2. 如果学生答案或正确答案为空，尝试从 raw_correct slot 中提取
             if (empty($studentAnswer) || empty($correctAnswer)) {
-                // 查找对应的批改结果槽（通过序号匹配）
                 $matchedSlot = $correctSlots[$idx] ?? null;
                 if ($matchedSlot) {
                     $slotReason = $matchedSlot['reason'] ?? '';
-                    
+
                     // 提取学生答案
                     if (empty($studentAnswer) && !empty($slotReason)) {
-                        // 匹配 "用户作答为XX"、"用户填写XX"、"用户选A"、"用户选B" 等格式
-                        // 也匹配 "用户选X" 或 "作答为XX" 等格式
                         $patterns = [
-                            '/用户(?:选|作答|填写|填)(?:择)?(?:为)?([A-Za-z0-9a-z\u4e00-\u9fa5]+)/u',
+                            // "用户作答"千万"" (中文引号包裹的答案)
+                            '/用户作答[\x{201C}\x{201D}\x{300C}]([^\x{201D}\x{201C}\x{300D}]+)[\x{201D}\x{201C}\x{300D}]/u',
+                            // "用户选A"、"用户填写XX" 等格式
+                            '/用户(?:选|作答|填写|填)(?:择)?(?:为)?([A-Za-z0-9一-龥]+)/u',
+                            // "作答中36851" 格式
+                            '/作答中(\d+)/u',
+                            // "作答为X"
                             '/作答(?:为|：|:)([^，。；;、]+)/u',
                         ];
                         foreach ($patterns as $pattern) {
                             if (preg_match($pattern, $slotReason, $matches)) {
                                 $studentAnswer = trim($matches[1]);
-                                // 排除 "正确"、"错误"、"一致"、"不符" 等词
-                                if (!in_array($studentAnswer, ['正确', '错误', '一致', '不符'])) {
+                                if (!in_array($studentAnswer, ['正确', '错误', '一致', '不符', '与计算结果一致'])) {
                                     break;
                                 }
+                                $studentAnswer = '';
                             }
                         }
                     }
-                    
+
                     // 提取正确答案
                     if (empty($correctAnswer) && !empty($slotReason)) {
-                        // 匹配各种正确答案格式：
-                        // - "正确答案应为X"
-                        // - "正确答案为X"
-                        // - "正确结果应为X"
-                        // - "正确结果为X"
-                        // - "正确计算结果应为X"（如 "正确计算结果应为102×5-20=490"）
-                        // - "与正确答案X不符" - 正确答案在"不符"前面
                         $patterns = [
                             '/正确答案应为?([^，。；;、]+)/u',
                             '/正确结果应为?([^，。；;、]+)/u',
                             '/正确计算结果应为?([^，。；;、]+)/u',
-                            // 匹配 "与正确答案A不符" 或 "与正确答案不符" 格式
-                            // 如果 "不符" 前面是选项（如A、B、C），提取它
-                            '/与正确答案([A-Z0-9a-z\u4e00-\u9fa5]+)不符/u',
+                            '/与正确答案([A-Z0-9一-龥]+)不符/u',
+                            // "面积应为440000平方米"、"应为720000" 等数字答案
+                            '/应为(\d+(?:\.\d+)?)/u',
                         ];
                         foreach ($patterns as $pattern) {
                             if (preg_match($pattern, $slotReason, $matches)) {
                                 $extracted = trim($matches[1]);
-                                // 排除无效词
                                 if (!in_array($extracted, ['一致', '不符', '错误', '正确'])) {
                                     $correctAnswer = $extracted;
                                     break;
@@ -1478,10 +1500,12 @@ class CorrectionController extends OnAuthController
             // 方法1：从 raw_correct slot 获取
             $slotLoc = $slotLocations[$idx] ?? [];
             if (!empty($slotLoc)) {
-                // slot.location 格式可能是 {'top':..., 'left':...}
                 $top = $slotLoc['top'] ?? null;
                 $left = $slotLoc['left'] ?? null;
-                if ($top !== null && $top > 0) {
+                // 如果有完整的矩形坐标（来自 handwritingArea），直接使用
+                if (isset($slotLoc['left_x'], $slotLoc['right_x'])) {
+                    $location = $slotLoc;
+                } elseif ($top !== null && $top > 0) {
                     $location = ['y' => $top, 'x' => $left ?? 0];
                 }
             }
@@ -1529,9 +1553,12 @@ class CorrectionController extends OnAuthController
             usort($normalized, function($a, $b) {
                 $na = $a['num'] ?? '';
                 $nb = $b['num'] ?? '';
-                // 支持 "1_1" 格式的字符串排序
+                // 支持 "1_1" 格式的字符串排序：拆分后按数字部分比较
                 if (is_string($na) && is_string($nb) && strpos($na, '_') !== false && strpos($nb, '_') !== false) {
-                    return strcmp($na, $nb);
+                    $pa = explode('_', $na);
+                    $pb = explode('_', $nb);
+                    $cmp = intval($pa[0]) - intval($pb[0]);
+                    return $cmp !== 0 ? $cmp : (intval($pa[1] ?? 0) - intval($pb[1] ?? 0));
                 }
                 // 数字排序
                 return floatval($na) - floatval($nb);
@@ -1549,6 +1576,23 @@ class CorrectionController extends OnAuthController
                     $item['location_points'] = array_map(function($p) {
                         return ['x' => intval($p['x'] ?? 0), 'y' => intval($p['y'] ?? 0)];
                     }, $loc['points']);
+                } elseif (isset($loc['left_x'], $loc['left_y'], $loc['right_x'], $loc['right_y'])) {
+                    // 从 handwritingArea 矩形坐标转为 4 个点
+                    $lx = intval($loc['left_x']);
+                    $ly = intval($loc['left_y']);
+                    $rx = intval($loc['right_x']);
+                    $ry = intval($loc['right_y']);
+                    $item['location_points'] = [
+                        ['x' => $lx, 'y' => $ly], // 左上
+                        ['x' => $rx, 'y' => $ly], // 右上
+                        ['x' => $rx, 'y' => $ry], // 右下
+                        ['x' => $lx, 'y' => $ry], // 左下
+                    ];
+                    // 同时设置 location 字段供前端备用
+                    $item['location'] = [
+                        'left_x' => $lx, 'left_y' => $ly,
+                        'right_x' => $rx, 'right_y' => $ry,
+                    ];
                 } else {
                     // 单个点，转为数组
                     $item['location_points'] = !empty($loc) ? [['x' => intval($loc['x'] ?? 0), 'y' => intval($loc['y'] ?? 0)]] : [];
@@ -1562,7 +1606,56 @@ class CorrectionController extends OnAuthController
 
         return $normalized;
     }
-    
+
+    /**
+     * 对正则无法提取正确答案的题目，调用千帆 LLM 批量生成答案
+     *
+     * @param array $questions normalizeQuestionsForFrontend 返回的题目列表
+     * @param string $subject 科目
+     * @param int $gradeLevel 年级
+     * @return array 生成结果数组，用于持久化
+     */
+    private function generateMissingAnswers(&$questions, $subject, $gradeLevel)
+    {
+        // 收集缺失正确答案的题目
+        $missingStems = [];
+        foreach ($questions as $q) {
+            if (empty($q['correct_answer']) && !empty($q['stem'])) {
+                $missingStems[] = [
+                    'num' => $q['num'] ?? $q['question_id'] ?? 0,
+                    'stem' => $q['stem'],
+                ];
+            }
+        }
+
+        if (empty($missingStems)) {
+            return [];
+        }
+
+        Yii::info('调用千帆LLM生成缺失答案，共 ' . count($missingStems) . ' 题', 'tutor');
+
+        $answers = QianfanServiceV2::generateCorrectAnswers($missingStems, $subject, $gradeLevel);
+
+        if (empty($answers)) {
+            return [];
+        }
+
+        // 回填到 questions 数组
+        foreach ($questions as &$q) {
+            $num = $q['num'] ?? $q['question_id'] ?? null;
+            foreach ($answers as $ans) {
+                $ansNum = $ans['num'] ?? null;
+                if ($ansNum !== null && $num == $ansNum && !empty($ans['correct_answer'])) {
+                    $q['correct_answer'] = $ans['correct_answer'];
+                    $q['reference_answer'] = $ans['correct_answer'];
+                }
+            }
+        }
+        unset($q);
+
+        return $answers;
+    }
+
     /**
      * 从 raw_paper_cut 数据中提取题目信息
      * 
